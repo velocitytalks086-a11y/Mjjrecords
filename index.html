@@ -347,15 +347,38 @@ body[data-theme=invincible] #loader.done{transform:scale(2.4);opacity:0;transiti
 #dr .pc span button:hover{text-decoration:underline}
 #st{grid-column:2;background:#fff;border-top:1px solid #0001;padding:12px clamp(20px,5vw,72px)}
 @media(max-width:820px){#dr{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}#dr .hd{grid-row:auto;flex-direction:row;overflow-x:auto;padding:10px}#dr .hd .brand{display:none}#dr .hd button{white-space:nowrap;font-size:18px;padding:10px 14px}#dr .body,#st{grid-column:1}}
+
+/* loader can never return or block clicks */
+#loader.done{pointer-events:none}#loader.gone{display:none!important}
+/* redeem page + extras */
+a.btn{display:inline-block}
+.rdr{max-width:660px;margin-top:5vh;padding:34px;border:2px solid var(--red);background:var(--card);text-align:center;animation:pop 1s var(--ease) both}.rdr[hidden]{display:none}
+.rdt{font:clamp(28px,5vw,50px) var(--d);color:var(--red)}
+.rdr p{white-space:pre-line;font-size:22px;line-height:1.6;margin:14px 0 24px}
+#rm2{font:300 16px var(--d);letter-spacing:.15em;color:var(--red);min-height:20px}
+#spb{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:120;width:0}
+.tr{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);pointer-events:none;z-index:299;transform:translate(-50%,-50%);animation:tr .7s ease-out forwards}
+@keyframes tr{to{opacity:0;transform:translate(-50%,-50%) scale(.1) translateY(16px)}}
+.cf{position:fixed;width:9px;height:14px;background:var(--c);left:var(--x);top:var(--y);z-index:300;pointer-events:none;animation:cf 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+#dr .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+#dr .cd{background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 26px #0000000d;display:grid;gap:8px;align-content:start}
+#dr .cd b{font:28px var(--d);letter-spacing:.08em}
+#dr .cd.off{opacity:.55}
+#dr .bd{font:15px var(--d);background:#c8102e;color:#fff;padding:3px 9px;margin-left:10px;border-radius:6px}
+#dr .cd.off .bd{background:#555}
+#dr .cd p{font-size:14px;margin:0;white-space:pre-line}#dr .cd small{opacity:.6;word-break:break-all}
+#dr .cd>span{display:flex;gap:12px;flex-wrap:wrap}
+#dr .cd button{border:0;background:none;color:#c8102e;font:17px var(--d)}
 </style></head>
 <body class="lock" data-pg="home" data-theme="bad"><script>try{document.body.dataset.theme=localStorage.getItem("th")||"bad";document.body.dataset.font=localStorage.getItem("fm")||"era"}catch(e){}</script>
 
-<canvas id="cn"></canvas><div id="fx"></div><div id="rg"></div>
+<canvas id="cn"></canvas><div id="fx"></div><div id="rg"></div><div id="spb"></div>
 <div id="loader"><div class="lx" id="lx"></div><div class="ld"><h1><span>MJJ RECORDS</span></h1><div class="bar"><i></i></div><div class="eq"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="pct" id="pct">000</div><div class="ldt" id="ldt"></div></div></div>
 <div id="cv"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div><div id="cvt"></div>
 
 <nav id="nv"><a class="lg" href="#/home">MJJ</a><button id="mb">MENU</button>
-<ul id="nl"><li><a class="l" href="#/about">About Us</a></li><li><a class="l" href="#/news">News</a></li><li><a class="l" href="#/shows">Shows</a></li><li><a class="l" href="#/gallery">Gallery</a></li><li><a class="l" href="#/respects">Pay Respects</a></li><li><a class="l" href="#/contact">Contacts</a></li><li><button class="ent" id="enter">Enter the Universe</button></li></ul></nav>
+<ul id="nl"><li><a class="l" href="#/about">About Us</a></li><li><a class="l" href="#/news">News</a></li><li><a class="l" href="#/shows">Shows</a></li><li><a class="l" href="#/gallery">Gallery</a></li><li><a class="l" href="#/respects">Pay Respects</a></li><li><a class="l" href="#/redeem">Redeem</a></li><li><a class="l" href="#/contact">Contacts</a></li><li><button class="ent" id="enter">Enter the Universe</button></li></ul></nav>
 
 <main>
 <div class="pg home" data-p="home">
@@ -374,6 +397,9 @@ body[data-theme=invincible] #loader.done{transform:scale(2.4);opacity:0;transiti
 <div class="pg" data-p="respects"><div class="ey rv">05 — Pay Respects</div><h2 class="rv">Pay respects</h2>
  <form class="rf rv" id="rf"><input id="rn" maxlength="40" placeholder="Your name (optional)"><textarea id="rt" rows="3" maxlength="280" placeholder="Write your tribute to Michael…" required></textarea><div class="bt"><span id="cc">0 / 280</span><button class="btn">Pay respects</button></div><div id="rm"></div></form>
  <div class="cnt rv"><b id="cn2">0</b><span>VOICES — AND COUNTING</span></div><div class="wall" id="wl"></div></div>
+<div class="pg" data-p="redeem"><div class="ey rv">06 — Redeem</div><h2 class="rv">Redeem a code</h2>
+ <form class="rf rv" id="rdf"><input id="rdc" maxlength="40" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" required><button class="btn">Redeem</button><div id="rm2"></div></form>
+ <div class="rdr" id="rdr" hidden></div></div>
 <div class="pg" data-p="contact"><div class="ey rv">06 — Contacts</div><h2 class="rv">Contact us</h2><div class="ct"><a class="big rv" id="em"></a><p class="rv" id="cp"></p><div class="ex rv" id="ex"></div><a class="btn rv" id="cd" href="#" target="_blank" rel="noopener" style="justify-self:start">Join our Discord</a></div></div>
 </main>
 <footer><span>© MJJ RECORDS</span><span>ROBLOX CONCERT RECREATIONS</span></footer>
@@ -402,7 +428,7 @@ const ytThumb=u=>{u=String(u||'');let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?
 const aud=u=>/\.(mp3|wav|m4a|aac|flac|ogg)(\?|$)/i.test(u||''),fil=u=>/\.(pdf|zip|rar|7z|docx?|xlsx?|pptx?|txt)(\?|$)/i.test(u||'');
 const med=(u,a='muted loop playsinline preload="metadata"')=>!u?'':vid(u)?`<video src="${esc(u)}" ${a}></video>`:aud(u)?`<audio src="${esc(u)}" controls style="width:100%"></audio>`:fil(u)?`<a class="dl" href="${esc(u)}" target="_blank" download>⬇ DOWNLOAD FILE</a>`:`<img src="${esc(u)}" loading="lazy" decoding="async" onload="this.classList.add('ok')" alt="">`;
 const DEF={tagline:"Roblox Concert Recreations",about_title:"Who we are",about:"MJJ Records recreates legendary concerts inside Roblox. Our most celebrated era is the Bad Tour.",about_img:"",email:"hello@mjjrecords.com",contact:"Bookings, collaborations and questions — reach out or join us on Discord.",extra:"",discord:"https://discord.gg/mjj-records-1175978103412113528",hero:"",intro_on:"",intro_url:"",intro_once:"",theme:"bad",font_mode:"era",accent:"",fx_on:"1",cd_on:"",cd_title:"COMING SOON",cd_date:"",cd_done:"IT IS TIME"};
-let S={...DEF},news=[],shows=[],photos=[],resp=[],tab='site',ed=null;
+let S={...DEF},news=[],shows=[],photos=[],resp=[],codes=[],tab='site',ed=null;
 
 const TH={
  bad:{n:'Original · Bad',b:'Light cream, red and black. The classic MJJ look.',sw:['#f4f1ea','#c8102e','#111'],mq:'BAD TOUR ✦ ROBLOX CONCERT RECREATIONS ✦ MJJ RECORDS ✦ ',pal:['#00000030','#00000030','#c8102e'],dir:-1,np:45,fx:''},
@@ -444,7 +470,7 @@ $('#t').innerHTML=[...'MJJ RECORDS'].map((c,i)=>c===' '?'<br>':`<span style="tra
 $('#mq').textContent=('BAD TOUR ✦ ROBLOX CONCERT RECREATIONS ✦ MJJ RECORDS ✦ ').repeat(8);
 
 /* ===== router with curtain transition ===== */
-const PG=['home','about','news','shows','gallery','respects','contact'];let cur='';
+const PG=['home','about','news','shows','gallery','respects','redeem','contact'];let cur='';
 const reveal=(all)=>{const r=[...document.querySelectorAll(`.pg[data-p="${cur}"] .rv`)];if(all)r.forEach(e=>{e.classList.remove('in');e.style.transitionDelay='0s'});void document.body.offsetWidth;r.filter(e=>!e.classList.contains('in')).forEach((e,i)=>{e.style.transitionDelay=(Math.min(i,12)*.08+.1)+'s';e.classList.add('in')})};
 function show(p){cur=p;document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.dataset.p===p));document.body.dataset.pg=p;document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#/'+p));$('#nl').classList.remove('o');scrollTo(0,0);reveal(true)}
 function go(){let p=location.hash.replace('#/','')||'home';if(!PG.includes(p))p='home';if(p===cur)return;
@@ -458,6 +484,7 @@ async function load(){
  if(ok){const g=(t,n)=>sb.from(t).select('*').order('created_at',{ascending:false}).limit(n);
   const [a,b,c,d,e]=await Promise.all([sb.from('site').select('*'),g('news',50),g('shows',50),g('photos',500),g('respects',400)]);
   S={...DEF};(a.data||[]).forEach(r=>S[r.key]=r.value);news=b.data||[];shows=c.data||[];photos=d.data||[];resp=e.data||[]}
+ if(ok&&document.body.classList.contains('adm'))await loadCodes();
  render()}
 function player(u){if(!u)return'';const e=embedSrc(u);if(e)return `<div class="vf"><iframe src="${esc(e)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`;
  if(vid(u))return med(u,'controls autoplay playsinline');
@@ -493,7 +520,7 @@ $('#rf').onsubmit=async e=>{e.preventDefault();const m=$('#rm');
  if(!row.message){m.textContent='';return}
  const {error}=await sb.from('respects').insert(row);
  if(error){m.textContent=('COULD NOT POST: '+error.message).toUpperCase();console.error(error);return}
- localStorage.setItem('rl',Date.now());$('#rt').value='';$('#cc').textContent='0 / 280';m.textContent='THANK YOU. YOUR WORDS ARE ON THE WALL ♥';add(row)};
+ localStorage.setItem('rl',Date.now());$('#rt').value='';$('#cc').textContent='0 / 280';m.textContent='THANK YOU. YOUR WORDS ARE ON THE WALL ♥';add(row);burst()};
 
 /* ===== viewer ===== */
 document.addEventListener('click',e=>{
@@ -507,10 +534,10 @@ $('#lx').onclick=shut;$('#lb').onclick=e=>e.target.id==='lb'&&shut();
 addEventListener('keydown',e=>{if(e.key==='Escape'){shut();$('#lo').classList.remove('on')}});
 
 /* ===== loader, scroll, cursor, tilt, particles ===== */
-let p=0;const iv=setInterval(()=>{p=Math.min(100,p+Math.random()*7+2);$('#pct').textContent=String(Math.floor(p)).padStart(3,'0');if(p>=100){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');Promise.race([LP,new Promise(r=>setTimeout(r,3500))]).then(()=>introOn()?playIntro(false):enter())},450)}},90);
-addEventListener('scroll',()=>{$('#nv').classList.toggle('sc',scrollY>40);$('.tx').style.transform=`translateY(calc(-55% + ${scrollY*.15}px))`},{passive:true});
+let p=0;const iv=setInterval(()=>{p=Math.min(100,p+Math.random()*7+2);$('#pct').textContent=String(Math.floor(p)).padStart(3,'0');if(p>=100){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');setTimeout(()=>$('#loader').classList.add('gone'),3500);Promise.race([LP,new Promise(r=>setTimeout(r,3500))]).then(()=>introOn()?playIntro(false):enter())},450)}},90);
+addEventListener('scroll',()=>{$('#spb').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';$('#nv').classList.toggle('sc',scrollY>40);$('.tx').style.transform=`translateY(calc(-55% + ${scrollY*.15}px))`},{passive:true});
 const rg=$('#rg');
-addEventListener('mousemove',e=>{rg.style.left=e.clientX+'px';rg.style.top=e.clientY+'px';if(innerWidth>800)$('#ch').style.translate=`${(e.clientX/innerWidth-.5)*-24}px ${(e.clientY/innerHeight-.5)*-12}px`;
+addEventListener('mousemove',e=>{rg.style.left=e.clientX+'px';rg.style.top=e.clientY+'px';const nw=performance.now();if(nw-(window._tt||0)>45&&innerWidth>800){window._tt=nw;const t=document.createElement('i');t.className='tr';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),700)}if(innerWidth>800)$('#ch').style.translate=`${(e.clientX/innerWidth-.5)*-24}px ${(e.clientY/innerHeight-.5)*-12}px`;
  const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*-10}deg) translateY(-8px)`}});
 document.addEventListener('mouseover',e=>rg.classList.toggle('b',!!e.target.closest('a,button,.card,figure')));
 document.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c)c.style.transform=''});
@@ -534,11 +561,21 @@ $('#fab').onclick=()=>$('#dr').classList.toggle('on');
 
 /* ===== admin drawer ===== */
 const st=t=>$('#st').textContent=t,chk=async q=>{const r=await q;if(r.error)throw r.error;return r};
-const fe=x=>'Error: '+(x.message||x)+(/permission denied/i.test(x.message||'')?' — log out and back in, and make sure the latest supabase-setup.sql was run':'');
+const fe=x=>'Error: '+(x.message||x)+(/duplicate key/i.test(x.message||'')?' - that code already exists, pick another':'')+(/permission denied/i.test(x.message||'')?' — log out and back in, and make sure the latest supabase-setup.sql was run':'');
 const ath=async()=>{const {data}=await sb.auth.getSession();if(!data.session){setAdm(false);$('#dr').classList.remove('on');$('#lo').classList.add('on');throw new Error('Session expired — please log in again')}};
 let PD={photos:[],folder:[]};
 const pth=u=>{const m=String(u||'').match(/\/object\/public\/media\/(.+?)(\?|$)/);return m?decodeURIComponent(m[1]):null};
-async function del(table,ids){const rows=({news,shows,photos,respects:resp}[table]||[]).filter(r=>ids.includes(r.id));let n=0;
+async function loadCodes(){const r=await sb.from('codes').select('*').order('created_at',{ascending:false});codes=r.data||[]}
+const fixLink=l=>{l=(l||'').trim();return l&&!/^https?:\/\//i.test(l)?'https://'+l:l};
+const devId=()=>{let d='';try{d=localStorage.getItem('did')||''}catch(e){}if(!d){const m=document.cookie.match(/(?:^|; )did=([^;]+)/);d=m?m[1]:''}if(!d)d=crypto.randomUUID?crypto.randomUUID():'d'+Date.now()+Math.random().toString(36).slice(2);try{localStorage.setItem('did',d)}catch(e){}document.cookie='did='+d+';max-age=315360000;path=/;SameSite=Lax';return d};
+function burst(){const cs=['#c8102e','#ffd60a','#ffffff','#2fd0ff','#e6007e','#7a5cff'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`--x:50%;--y:42%;--dx:${(Math.random()-.5)*900}px;--dy:${(Math.random()-.3)*700}px;--r:${Math.random()*900-450}deg;--c:${cs[i%cs.length]}`;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}}
+$('#rdf').onsubmit=async e=>{e.preventDefault();const m=$('#rm2'),r=$('#rdr');r.hidden=true;
+ if(!ok){m.textContent='CONNECT SUPABASE FIRST';return}m.textContent='CHECKING...';
+ const {data,error}=await sb.rpc('redeem_code',{p_code:$('#rdc').value,p_device:devId()});
+ if(error||!data){m.textContent='SOMETHING WENT WRONG. TRY AGAIN';return}
+ if(!data.ok){m.textContent=({invalid:'THAT CODE IS NOT VALID',ended:'SORRY, THIS CODE HAS ENDED',already:'YOU HAVE ALREADY REDEEMED THIS CODE ON THIS DEVICE',too_many:'TOO MANY TRIES. WAIT A FEW MINUTES',device:'COULD NOT IDENTIFY THIS DEVICE'})[data.error]||'NOT VALID';return}
+ m.textContent='';$('#rdc').value='';r.innerHTML=`<div class="rdt">CODE REDEEMED</div><p>${esc(data.message||'')}</p>${data.link&&/^https?:\/\//i.test(data.link)?`<a class="btn" href="${esc(data.link)}" target="_blank" rel="noopener">Open your link</a>`:''}`;r.hidden=false;burst()};
+async function del(table,ids){const rows=({news,shows,photos,respects:resp,codes}[table]||[]).filter(r=>ids.includes(r.id));let n=0;
  for(let i=0;i<ids.length;i+=40){const {data,error}=await sb.from(table).delete().in('id',ids.slice(i,i+40)).select('id');if(error)throw error;n+=(data||[]).length}
  if(n<ids.length)throw new Error(`Only ${n} of ${ids.length} deleted - blocked by permissions. Run supabase-setup.sql again and log in again`);
  const fs=rows.flatMap(r=>[r.url,r.thumb,r.image,r.cover,r.media].map(pth).filter(Boolean));if(fs.length)await sb.storage.from('media').remove(fs)}
@@ -557,19 +594,25 @@ const up=async(f,path)=>{const n=path||(Date.now()+'-'+clean(f.name));
  return sb.storage.from('media').getPublicUrl(n).data.publicUrl};
 const inp=(l,n,v='',t='')=>`<label>${l}</label>`+(t==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:t==='f'?`<input type="file" name="${n}" ${n==='photos'?'multiple accept="image/*,video/*"':n==='media'?'':'accept="image/*,video/*"'}>`:`<input name="${n}" value="${esc(v)}">`);
 const list=(a,f)=>a.map(x=>`<div class="row"><span>${f(x)}</span><span><button data-e="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('');
-const PHT={site:['Site content','Words, contact details and the home background.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
+const PHT={codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words, contact details and the home background.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
 const ph=()=>`<div class="ph"><h1>${PHT[tab][0]}</h1><p>${PHT[tab][1]}</p></div>`;
 function drawer(){
- $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+[['site','◧ Site content'],['theme','✦ Theme & countdown'],['intro','▶ Intro video'],['news','✎ News'],['shows','▣ Shows'],['photos','▦ Photos'],['respects','♥ Tributes']].map(([t,l])=>`<button class="${t===tab?'a':''}" data-t="${t}">${l}</button>`).join('')+'<div style="flex:1"></div><button data-close="1">← View site</button><button data-out="1">Log out</button>';
+ $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+[['site','◧ Site content'],['theme','✦ Theme & countdown'],['intro','▶ Intro video'],['codes','✱ Redeem codes'],['news','✎ News'],['shows','▣ Shows'],['photos','▦ Photos'],['respects','♥ Tributes']].map(([t,l])=>`<button class="${t===tab?'a':''}" data-t="${t}">${l}</button>`).join('')+'<div style="flex:1"></div><button data-close="1">← View site</button><button data-out="1">Log out</button>';
  let h='';const e=(tab==='news'?news:tab==='shows'?shows:[]).find(x=>x.id===ed)||{};
  if(tab==='site')h=`<form>${inp('Home tagline','tagline',S.tagline)}${inp('About page title','about_title',S.about_title)}${inp('About us text','about',S.about,'ta')}${inp('About image / video','about_img','','f')}${S.about_img?'<label><input type="checkbox" name="rm_about_img">Remove current about image</label>':''}${inp('Contact email','email',S.email)}${inp('Contact text','contact',S.contact,'ta')}${inp('Extra contact lines (Label | value, one per line)','extra',S.extra,'ta')}${inp('Discord link','discord',S.discord)}${inp('Home background (image or video)','hero','','f')}${S.hero?'<label><input type="checkbox" name="rm_hero">Remove current home background</label>':''}<button class="btn">Save</button></form>`;
+ if(tab==='codes'){const e=codes.find(x=>x.id===ed)||{};h=`<form><label>Code (what people type)</label><div style="display:flex;gap:10px"><input name="code" value="${esc(e.code)}" placeholder="e.g. BADTOUR26" style="text-transform:uppercase"><button type="button" class="btn" data-gen="1" style="margin:0;background:#111">Random</button></div>
+${inp('Message people see when the code works','message',e.message,'ta')}${inp('Link to give them (optional)','link',e.link)}
+<label>How many people can claim it (leave empty for no limit)</label><input type="number" min="1" name="max" value="${e.max_claims??''}">
+<label><input type="checkbox" name="active" ${e.id?(e.active?'checked':''):'checked'}>Code is active</label>
+<button class="btn">${ed?'Save changes':'Create code'}</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>
+<div class="cds">${codes.map(x=>{const full=x.max_claims!=null&&x.claim_count>=x.max_claims;return `<div class="cd${x.active&&!full?'':' off'}"><div><b>${esc(x.code)}</b><span class="bd">${!x.active?'PAUSED':full?'FULL':'ACTIVE'}</span></div><div class="cn">${x.claim_count} / ${x.max_claims??'∞'} claimed</div><p>${esc(x.message)}</p>${x.link?`<small>${esc(x.link)}</small>`:''}<span><button data-cc="${esc(x.code)}">COPY</button><button data-e="${x.id}">EDIT</button><button data-tog="${x.id}">${x.active?'PAUSE':'RESUME'}</button><button data-rc="${x.id}">RESET CLAIMS</button><button data-d="${x.id}">DELETE</button></span></div>`}).join('')||'<p style="opacity:.6">No codes yet. Create your first one above.</p>'}</div>`}
  if(tab==='intro')h=`<form><label><input type="checkbox" name="i_on" ${S.intro_on==='1'?'checked':''}>Play an intro video before visitors enter the site</label>
 <label>Upload a video (any size, any shape)</label><input type="file" name="intro_file" accept="video/*">
 <label>...or paste a link (YouTube, Vimeo, Google Drive or a direct .mp4)</label><input name="intro_link" value="${esc(S.intro_url&&!pth(S.intro_url)?S.intro_url:'')}">
 ${S.intro_url?`<p class="cur">Current intro: ${esc(S.intro_url.slice(0,90))}</p><label><input type="checkbox" name="i_rm">Remove the current intro</label>`:''}
 <label><input type="checkbox" name="i_once" ${S.intro_once==='1'?'checked':''}>Only show it once per visitor (they can always skip it)</label>
 <button class="btn">Save intro</button> <button type="button" class="btn" data-pintro="1" style="background:#111">Preview intro</button></form>`;
- if(tab==='theme')h=`<form><label>Pick an era. Click one to preview it, then press Save.</label><div class="thm">${Object.entries(TH).map(([k,t])=>`<button type="button" class="tc${k===document.body.dataset.theme?' a':''}" data-th="${k}"><i style="background:linear-gradient(90deg,${t.sw[0]} 33%,${t.sw[1]} 33% 66%,${t.sw[2]} 66%)"></i><b>${t.n}</b><small>${t.b}</small></button>`).join('')}</div>
+ if(tab==='theme')h=`<form><label>Click an era to switch the whole site to it. It goes live straight away.</label><div class="thm">${Object.entries(TH).map(([k,t])=>`<button type="button" class="tc${k===document.body.dataset.theme?' a':''}" data-th="${k}"><i style="background:linear-gradient(90deg,${t.sw[0]} 33%,${t.sw[1]} 33% 66%,${t.sw[2]} 66%)"></i><b>${t.n}</b><small>${t.b}</small></button>`).join('')}</div>
 <label style="margin-top:22px">Font style</label>
 <label><input type="radio" name="font" value="era" ${S.font_mode!=='spears'?'checked':''}>Use each era's own fonts</label>
 <label><input type="radio" name="font" value="spears" ${S.font_mode==='spears'?'checked':''}>Keep the original MJJ font everywhere</label>
@@ -578,20 +621,26 @@ ${S.intro_url?`<p class="cur">Current intro: ${esc(S.intro_url.slice(0,90))}</p>
 <label style="margin-top:22px">Home page countdown</label><label><input type="checkbox" name="cd_on" ${S.cd_on==='1'?'checked':''}>Show the countdown on the home page</label>
 ${inp('Countdown title','cd_title',S.cd_title)}<label>Date and time</label><input type="datetime-local" name="cd_date" value="${loc(S.cd_date)}">${inp('Message when it ends','cd_done',S.cd_done)}
 <button class="btn">Save theme and countdown</button> <button type="button" class="btn" data-close="1" style="background:#555">Preview on site</button> <button type="button" class="btn" data-orig="1" style="background:#111">Back to original</button></form>`;
- if(tab==='news')h=`<form>${inp('Title','title',e.title)}${inp('Text','body',e.body,'ta')}${inp('Image / video','image','','f')}<button class="btn">${ed?'Update':'Add'} news</button></form>`+list(news,x=>esc(x.title));
- if(tab==='shows')h=`<form>${inp('Show title','title',e.title)}${inp('Description','description',e.description,'ta')}${inp('Cover image','cover','','f')}${inp('Show video / big file','media','','f')}${inp('…or paste a video link (YouTube, Vimeo, Drive or .mp4). It plays on the site.','mediaurl',e.media&&!pth(e.media)?e.media:'')}<button class="btn">${ed?'Update':'Add'} show</button></form>`+list(shows,x=>esc(x.title));
- if(tab==='photos')h=`<form>${inp('Upload photos or videos (many at once)','photos','','f')}<label>Or upload a whole folder (subfolder names are kept)</label><input type="file" name="folder" webkitdirectory multiple><div id="rdy"></div><button class="btn">Upload</button></form><div class="row" style="margin-bottom:14px"><span>${photos.length} items</span><span><button data-thumbs="1">MAKE THUMBNAILS</button><button data-all="1">SELECT ALL</button><button data-dsel="1">DELETE SELECTED</button></span></div><div class="pgrid">${photos.map(x=>`<div class="pc"><label class="ck"><input type="checkbox" data-s="${x.id}"></label>${vid(x.url)?'<div class="vv">🎞</div>':`<img src="${esc(x.thumb||x.url)}" loading="lazy" alt="">`}<small>${esc(x.folder||'')} ${esc(x.caption)}</small><span><button data-c="${x.id}">CAPTION</button><button data-d="${x.id}">DELETE</button></span></div>`).join('')}</div>`;
+ if(tab==='news')h=`<form>${inp('Title','title',e.title)}${inp('Text','body',e.body,'ta')}${inp('Image / video','image','','f')}${e.image?'<label><input type="checkbox" name="rm_image">Remove the current image</label>':''}<button class="btn">${ed?'Update':'Add'} news</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>`+list(news,x=>esc(x.title));
+ if(tab==='shows')h=`<form>${inp('Show title','title',e.title)}${inp('Description','description',e.description,'ta')}${inp('Cover image','cover','','f')}${e.cover?'<label><input type="checkbox" name="rm_cover">Remove the current cover</label>':''}${inp('Show video / big file','media','','f')}${e.media&&pth(e.media)?'<label><input type="checkbox" name="rm_media">Remove the uploaded show file</label>':''}${inp('…or paste a video link (YouTube, Vimeo, Drive or .mp4). It plays on the site.','mediaurl',e.media&&!pth(e.media)?e.media:'')}<button class="btn">${ed?'Update':'Add'} show</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>`+list(shows,x=>esc(x.title));
+ if(tab==='photos'){const pe=ed?photos.find(x=>x.id===ed):null;h=(pe?`<form id="pef"><label>Editing this ${vid(pe.url)?'video':'photo'}</label>${vid(pe.url)?'':`<img src="${esc(pe.thumb||pe.url)}" style="max-width:240px;border-radius:10px;display:block" alt="">`}${inp('Caption','caption',pe.caption)}${inp('Folder / section name','folder',pe.folder)}${inp('Replace the file (optional)','repl','','f')}<button class="btn">Save changes</button> <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button></form>`:'')+`<form>${inp('Upload photos or videos (many at once)','photos','','f')}<label>Or upload a whole folder (subfolder names are kept)</label><input type="file" name="folder" webkitdirectory multiple><div id="rdy"></div><button class="btn">Upload</button></form><div class="row" style="margin-bottom:14px"><span>${photos.length} items</span><span><button data-thumbs="1">MAKE THUMBNAILS</button><button data-all="1">SELECT ALL</button><button data-dsel="1">DELETE SELECTED</button></span></div><div class="pgrid">${photos.map(x=>`<div class="pc"><label class="ck"><input type="checkbox" data-s="${x.id}"></label>${vid(x.url)?'<div class="vv">🎞</div>':`<img src="${esc(x.thumb||x.url)}" loading="lazy" alt="">`}<small>${esc(x.folder||'')} ${esc(x.caption)}</small><span><button data-pe="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('')}</div>`}
  if(tab==='respects')h='<p style="font-size:14px;opacity:.7">Remove any tribute that should not be on the wall.</p>'+resp.map(x=>`<div class="row"><span>“${esc(x.message)}” — ${esc(x.name||'Anonymous')}</span><button data-d="${x.id}">DELETE</button></div>`).join('');
  $('#dr .body').innerHTML=ph()+h;rdy()}
 $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t){applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;PD={photos:[],folder:[]};drawer()}
+ if(d.t){applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;PD={photos:[],folder:[]};if(tab==='codes')await loadCodes();drawer()}
  if(d.clr){PD={photos:[],folder:[]};drawer()}
- if(d.th){applyTheme(d.th);document.querySelectorAll('#dr .tc').forEach(c=>c.classList.toggle('a',c.dataset.th===d.th));const r=document.querySelector('#dr [name=font]:checked');if(r)document.body.dataset.font=r.value}
  if(d.close)$('#dr').classList.remove('on');
+ if(d.cx){ed=null;drawer()}
+ if(d.pe){ed=d.pe;drawer();$('#dr .body').scrollTop=0}
+ if(d.gen){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';document.querySelector('#dr [name=code]').value=Array.from({length:8},()=>a[Math.random()*a.length|0]).join('')}
+ if(d.cc){try{navigator.clipboard.writeText(d.cc)}catch(_){}st('Copied '+d.cc)}
  if(d.pintro){$('#dr').classList.remove('on');playIntro(true)}
  if(d.out){await sb.auth.signOut();$('#dr').classList.remove('on')}
  if(d.e){ed=d.e;drawer();$('#dr .body').scrollTop=0}
- try{if(d.d&&confirm('Delete this?')){await ath();await del(tab,[d.d]);await load();st('Deleted ✓')}
+ try{if(d.th){applyTheme(d.th);document.querySelectorAll('#dr .tc').forEach(c=>c.classList.toggle('a',c.dataset.th===d.th));const r=document.querySelector('#dr [name=font]:checked');if(r)document.body.dataset.font=r.value;await ath();await chk(sb.from('site').upsert([{key:'theme',value:d.th}]));S.theme=d.th;st('Theme set to '+TH[d.th].n+' - live now ✓')}
+ if(d.tog){const c0=codes.find(x=>x.id===d.tog);await ath();await chk(sb.from('codes').update({active:!c0.active}).eq('id',d.tog));await loadCodes();drawer();st(c0.active?'Code paused':'Code resumed')}
+ if(d.rc&&confirm('Reset the claim count so people can claim this code again?')){await ath();await chk(sb.from('claims').delete().eq('code_id',d.rc));await chk(sb.from('codes').update({claim_count:0}).eq('id',d.rc));await loadCodes();drawer();st('Claims reset ✓')}
+ if(d.d&&confirm('Delete this?')){await ath();await del(tab,[d.d]);await load();st('Deleted ✓')}
  if(d.orig){await ath();applyTheme('bad');await chk(sb.from('site').upsert([{key:'theme',value:'bad'}]));S.theme='bad';drawer();st('Original theme restored ✓')}
  if(d.thumbs){await ath();await fixThumbs()}
  if(d.all){document.querySelectorAll('#dr [data-s]').forEach(c=>c.checked=true);st('All selected')}
@@ -600,8 +649,13 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));st('Saving…');let note='';
  try{await ath();
   if(tab==='site'){const r=['tagline','about_title','about','email','contact','extra','discord'].map(k=>({key:k,value:v[k]}));for(const k of['hero','about_img']){if(f[k].files[0])r.push({key:k,value:await up(f[k].files[0])});else if(v['rm_'+k]){r.push({key:k,value:''});const q=pth(S[k]);if(q)sb.storage.from('media').remove([q])}}await chk(sb.from('site').upsert(r))}
+  else if(tab==='codes'){const o={code:(v.code||'').trim(),message:v.message||'',link:fixLink(v.link),max_claims:v.max?Math.max(1,parseInt(v.max)||1):null,active:!!v.active};if(!o.code)throw new Error('Type a code first');
+   await chk(ed?sb.from('codes').update(o).eq('id',ed):sb.from('codes').insert(o));ed=null;note='Code saved ✓'}
   else if(tab==='intro'){let u=S.intro_url||'';if(v.i_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}if(f.intro_file.files[0])u=await up(f.intro_file.files[0]);else if(v.intro_link&&v.intro_link.trim())u=v.intro_link.trim();await chk(sb.from('site').upsert([{key:'intro_on',value:v.i_on?'1':''},{key:'intro_url',value:u},{key:'intro_once',value:v.i_once?'1':''}]))}
   else if(tab==='theme'){const r=[{key:'theme',value:document.body.dataset.theme},{key:'font_mode',value:v.font==='spears'?'spears':'era'},{key:'accent',value:v.acc_on?v.accent:''},{key:'fx_on',value:v.fx?'1':'0'},{key:'cd_on',value:v.cd_on?'1':''},{key:'cd_title',value:v.cd_title||''},{key:'cd_date',value:v.cd_date?new Date(v.cd_date).toISOString():''},{key:'cd_done',value:v.cd_done||''}];await chk(sb.from('site').upsert(r))}
+  else if(tab==='photos'&&f.id==='pef'){const old=photos.find(x=>x.id===ed)||{},o={caption:v.caption||'',folder:v.folder||''},nf=f.repl.files[0];
+   if(nf){o.url=await up(nf);o.thumb='';const t=await mkThumb(nf);if(t){try{o.thumb=await up(t,'thumbs/'+Date.now()+'-'+clean(nf.name).replace(/\.\w+$/,'')+'.jpg')}catch(_){}}}
+   await chk(sb.from('photos').update(o).eq('id',ed));if(nf){const fs=[old.url,old.thumb].map(pth).filter(Boolean);if(fs.length)sb.storage.from('media').remove(fs)}ed=null;note='Updated ✓'}
   else if(tab==='photos'){
    const src=(PD.photos.length||PD.folder.length)?PD:{photos:[...f.photos.files],folder:[...f.folder.files]};
    const all=src.photos.map(x=>({f:x,d:[]})).concat(src.folder.map(x=>({f:x,d:(x.webkitRelativePath||'').split('/').slice(0,-1)})));
@@ -613,10 +667,10 @@ $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     let r=await sb.from('photos').insert({url,thumb,folder:fo,caption:''});if(r.error&&/thumb/.test(r.error.message))r=await sb.from('photos').insert({url,folder:fo,caption:''});if(r.error)throw r.error}catch(err){bad++;why=err.message||String(err);console.error(err)}}
    PD={photos:[],folder:[]};
    note=(bad?`Uploaded ${L.length-bad}, failed ${bad}: ${why}`:`Uploaded ${L.length} ✓`)+(all.length>L.length?` (${all.length-L.length} skipped: not photos/videos)`:'')}
-  else{const n=tab==='news',o=n?{title:v.title,body:v.body}:{title:v.title,description:v.description},k=n?'image':'cover';
-   if(f[k].files[0])o[k]=await up(f[k].files[0]);
-   if(!n){if(f.media.files[0])o.media=await up(f.media.files[0]);else if(v.mediaurl)o.media=v.mediaurl}
-   await chk(ed?sb.from(tab).update(o).eq('id',ed):sb.from(tab).insert(o));ed=null}
+  else{const n=tab==='news',old=ed?((n?news:shows).find(x=>x.id===ed)||{}):{},o=n?{title:v.title,body:v.body}:{title:v.title,description:v.description},k=n?'image':'cover',gone=[];
+   if(f[k].files[0]){o[k]=await up(f[k].files[0]);gone.push(old[k])}else if(v['rm_'+k]){o[k]='';gone.push(old[k])}
+   if(!n){if(f.media.files[0]){o.media=await up(f.media.files[0]);gone.push(old.media)}else if(v.mediaurl&&v.mediaurl.trim()){o.media=v.mediaurl.trim();if(o.media!==old.media)gone.push(old.media)}else if(v.rm_media){o.media='';gone.push(old.media)}}
+   await chk(ed?sb.from(tab).update(o).eq('id',ed):sb.from(tab).insert(o));ed=null;const fs=gone.map(pth).filter(Boolean);if(fs.length)sb.storage.from('media').remove(fs)}
   await load();drawer();st(note||'Saved ✓')}catch(x){st(fe(x))}});
 
 /* ===== start ===== */
