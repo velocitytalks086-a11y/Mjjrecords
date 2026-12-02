@@ -381,7 +381,7 @@ a.btn{display:inline-block}
 .hvid{opacity:1;filter:none}
 .hbf{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
 body.hv :is(.char,.sp,.glow){display:none}
-body.hv .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0003 65%,transparent);z-index:1;pointer-events:none}
+body.hv .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0003 65%,transparent),rgba(0,0,0,var(--hdim,0));z-index:1;pointer-events:none}
 body.hv :is(.tx p,.dc){color:#fff}body.hv .dc svg{fill:#fff}
 body.hv[data-pg=home] nav:not(.sc) :is(a.l,.ent,#mb){color:#fff;border-color:#fff}
 .hsnd{position:absolute;right:5vw;bottom:6vh;z-index:6;background:#000a;color:#fff;border:1px solid #fff6;padding:12px 22px;font:19px var(--d);letter-spacing:.15em;text-transform:uppercase;backdrop-filter:blur(6px);transition:background .3s}
@@ -389,6 +389,31 @@ body.hv[data-pg=home] nav:not(.sc) :is(a.l,.ent,#mb){color:#fff;border-color:#ff
 .rdi{max-width:100%;max-height:50vh;margin:0 auto 20px;display:block}
 .rda{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .fh+.cards{margin-top:3vh}
+
+.pvx{margin:12px 0}
+.pvb{position:relative;aspect-ratio:16/9;max-width:560px;border:1px solid #0003;border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/22px 22px}
+.pvm,.pvm video,.pvm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pvd{position:absolute;inset:0}
+.pvt{position:absolute;left:5%;top:50%;transform:translateY(-50%);display:grid;gap:4px;pointer-events:none}
+.pvt b{font:clamp(26px,5vw,46px)/1 var(--d);color:#c8102e;text-shadow:3px 3px 0 #000}
+.pvt span{font:16px var(--d);color:#fff;letter-spacing:.1em;text-shadow:0 1px 4px #000}
+.pvi{font-size:14px;margin-top:8px;opacity:.8}
+.pvs{margin-top:10px}.pvs img,.pvs video{max-width:240px;max-height:160px;border-radius:10px;display:block;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/16px 16px}
+
+#pm{position:fixed;inset:0;z-index:380;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;display:grid;place-items:center;color:#fff}
+#pm.on{opacity:1;pointer-events:auto}
+#pmv{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+#pmv video{width:100%;height:100%;object-fit:contain;background:#000}
+.pmf{position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);overflow:hidden}
+.pmf iframe{position:absolute;left:-6%;top:-6%;width:112%;height:112%;border:0;pointer-events:none}
+.pcv{position:absolute;inset:0;background:#000;z-index:2;transition:opacity 1s;pointer-events:none}
+#pmc{position:relative;z-index:3;text-align:center}#pmc[hidden]{display:none}
+#pmc small{font:24px var(--d);letter-spacing:.4em}
+#pmc b{display:block;font:clamp(120px,30vw,360px)/1 var(--logo);color:var(--red);text-shadow:0 0 60px color-mix(in srgb,var(--red) 50%,transparent)}
+#pmx,#pms{position:absolute;z-index:4;background:#000a;color:#fff;border:1px solid #fff6;padding:12px 22px;font:21px var(--d);letter-spacing:.15em;text-transform:uppercase;backdrop-filter:blur(6px);transition:background .3s}
+#pmx{top:24px;right:24px}#pms{bottom:28px;right:24px}
+#pmx:hover,#pms:hover{background:var(--red);color:var(--onred);border-color:var(--red)}
+#pmx[hidden],#pms[hidden]{display:none}
 </style></head>
 <body class="lock" data-pg="home" data-theme="bad"><script>try{document.body.dataset.theme=localStorage.getItem("th")||"bad";document.body.dataset.font=localStorage.getItem("fm")||"era"}catch(e){}</script>
 
@@ -425,6 +450,7 @@ body.hv[data-pg=home] nav:not(.sc) :is(a.l,.ent,#mb){color:#fff;border-color:#ff
 
 <div class="ov" id="lb"><button class="x" id="lbx">CLOSE</button><div class="bx" id="lc"></div></div>
 <div class="ov" id="lo"><button class="x" id="lox">CLOSE</button><form class="bx lgn" id="lf"><h2>Enter the Universe</h2><input id="pw" type="password" autocomplete="current-password" placeholder="••••••" required><button class="btn">Enter</button><div id="lm"></div></form></div>
+<div id="pm"><div id="pmv"></div><div class="pcv" id="pmcv"></div><div id="pmc"><small>PREMIERE</small><b id="pmn">10</b></div><button id="pmx" hidden>Skip</button><button id="pms" hidden>Sound on</button></div>
 <div id="intro"><div id="ivw"></div><button id="isk">SKIP</button><button id="imu" hidden>SOUND ON</button><div id="ipbw"><div id="ipb"></div></div></div>
 <button id="fab">EDIT SITE</button>
 <aside id="dr"><div class="hd" id="tabs"></div><div class="body"></div><div id="st"></div></aside>
@@ -483,7 +509,7 @@ document.addEventListener('click',e=>{const pi=e.target.closest('.pi');if(!pi)re
 const ytThumb=u=>{u=String(u||'');let m=u.match(YT);if(m)return `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:''};
 const aud=u=>/\.(mp3|wav|m4a|aac|flac|ogg)(\?|$)/i.test(u||''),fil=u=>/\.(pdf|zip|rar|7z|docx?|xlsx?|pptx?|txt)(\?|$)/i.test(u||'');
 const med=(u,a='muted loop playsinline preload="metadata"')=>!u?'':vid(u)?`<video src="${esc(u)}" ${a}></video>`:aud(u)?`<audio src="${esc(u)}" controls style="width:100%"></audio>`:fil(u)?`<a class="dl" href="${esc(u)}" target="_blank" download>Download file</a>`:`<img src="${esc(u)}" loading="lazy" decoding="async" onload="this.classList.add('ok')" alt="">`;
-const DEF={tagline:"Roblox Concert Recreations",about_title:"Who we are",about:"MJJ Records recreates legendary concerts inside Roblox. Our most celebrated era is the Bad Tour.",about_img:"",email:"hello@mjjrecords.com",contact:"Bookings, collaborations and questions — reach out or join us on Discord.",extra:"",discord:"https://discord.gg/mjj-records-1175978103412113528",hero:"",intro_on:"",intro_url:"",intro_once:"",theme:"bad",font_mode:"era",accent:"",fx_on:"1",cd_on:"",cd_title:"COMING SOON",cd_date:"",cd_done:"IT IS TIME"};
+const DEF={tagline:"Roblox Concert Recreations",about_title:"Who we are",about:"MJJ Records recreates legendary concerts inside Roblox. Our most celebrated era is the Bad Tour.",about_img:"",email:"hello@mjjrecords.com",contact:"Bookings, collaborations and questions — reach out or join us on Discord.",extra:"",discord:"https://discord.gg/mjj-records-1175978103412113528",hero:"",intro_on:"",intro_url:"",intro_once:"",pm_on:"",pm_url:"",pm_len:"0",pm_skip:"",theme:"bad",font_mode:"era",accent:"",fx_on:"1",cd_on:"",cd_title:"COMING SOON",cd_date:"",cd_done:"IT IS TIME"};
 let S={...DEF},news=[],shows=[],photos=[],resp=[],codes=[],tab='site',ed=null;
 
 const TH={
@@ -508,6 +534,41 @@ function playIntro(pv){const u=S.intro_url;if(!u){if(pv){$('#dr').classList.add(
  const fin=()=>{if(done)return;done=true;w.classList.remove('on');setTimeout(()=>{box.innerHTML=''},900);try{localStorage.setItem('introSeen',u)}catch(_){}if(pv)$('#dr').classList.add('on');else enter()};
  $('#isk').onclick=fin;const v=$('#iv'),mu=$('#imu');mu.hidden=!v;
  if(v){v.onended=fin;v.onerror=fin;v.ontimeupdate=()=>{$('#ipb').style.width=(v.currentTime/v.duration*100||0)+'%'};v.play().catch(()=>{});mu.textContent='SOUND ON';mu.onclick=()=>{v.muted=!v.muted;mu.textContent=v.muted?'SOUND ON':'MUTE'}}}
+let PM={state:'idle',mute:false,g:false,test:false};
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{PM.g=true},{passive:true}));
+const pmUA=()=>PM.g||!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+const parseLen=t=>{t=String(t||'').trim();if(!t)return 0;const p=t.split(':').map(Number);if(p.some(isNaN))return 0;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]};
+const fmtLen=n=>{n=+n||0;return n?`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`:''};
+const pmCmd=(f,a=[])=>{const fr=$('#pmf');if(fr)try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
+function pmLoad(auto,start){const u=fixMedia(S.pm_url),m=u.match(YT),box=$('#pmv');PM.mute=!pmUA();
+ if(m){box.innerHTML=`<div class="pmf"><iframe id="pmf" src="https://www.youtube-nocookie.com/embed/${m[1]}?enablejsapi=1&controls=0&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&autoplay=${auto?1:0}&mute=${PM.mute?1:0}&start=${Math.floor(start||0)}" allow="autoplay; encrypted-media" tabindex="-1"></iframe></div>`;PM.yt=true;
+  $('#pmf').onload=()=>{try{$('#pmf').contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}}}
+ else{box.innerHTML=`<video id="pmvid" src="${esc(u)}" playsinline preload="auto" ${PM.mute?'muted':''}></video>`;PM.yt=false;const v=$('#pmvid');v.onended=()=>pmEnd();v.onerror=()=>pmEnd();
+  if(auto)v.onloadedmetadata=()=>{if(start>=v.duration){pmEnd();return}if(start>0)v.currentTime=start;v.play().catch(()=>{v.muted=true;PM.mute=true;v.play().catch(()=>{});$('#pms').hidden=false})}}}
+const pmOpen=()=>{$('#pm').classList.add('on');document.body.classList.add('lock');const h=document.querySelector('#hb video');if(h)h.pause()};
+function pmPre(n){PM.state='pre';pmLoad(false,0);$('#pmcv').style.opacity=1;$('#pmc').hidden=false;$('#pmn').textContent=n;$('#pmx').hidden=true;$('#pms').hidden=true;pmOpen()}
+function pmStart(el){const was=PM.state;PM.state='playing';
+ if(was!=='pre'){pmLoad(true,el);$('#pmcv').style.opacity=1;pmOpen()}
+ else if(PM.yt){if(!PM.mute)pmCmd('unMute');pmCmd('playVideo')}
+ else{const v=$('#pmvid');if(v)v.play().catch(()=>{v.muted=true;PM.mute=true;v.play().catch(()=>{});$('#pms').hidden=false})}
+ $('#pmc').hidden=true;setTimeout(()=>{$('#pmcv').style.opacity=0},1300);
+ $('#pmx').hidden=!(S.pm_skip==='1'||document.body.classList.contains('adm')||PM.test);$('#pms').hidden=!PM.mute;
+ const len=+S.pm_len||0;if(len&&!PM.test&&len-el>0){clearTimeout(PM.t);PM.t=setTimeout(()=>pmEnd(),(len-el+3)*1000)}}
+function pmEnd(){if(PM.state==='done'&&!PM.test)return;clearTimeout(PM.t);const t=PM.test;PM.state=t?'idle':'done';PM.test=false;$('#pm').classList.remove('on');setTimeout(()=>{$('#pmv').innerHTML=''},900);document.body.classList.remove('lock');
+ if(!t)try{localStorage.setItem('pmDone',S.pm_url+'|'+S.cd_date)}catch(e){}
+ const h=document.querySelector('#hb video');if(h&&document.body.dataset.pg==='home')h.play().catch(()=>{});if(t)$('#dr').classList.add('on')}
+function pmTest(){if(!S.pm_url){$('#dr').classList.add('on');st('Save a premiere video first');return}
+ PM={state:'playing',test:true,g:true,mute:false};pmLoad(true,0);$('#pmcv').style.opacity=1;$('#pmc').hidden=true;pmOpen();setTimeout(()=>{$('#pmcv').style.opacity=0},1300);$('#pmx').hidden=false;$('#pms').hidden=!PM.mute}
+function pmTick(){if(PM.test||S.pm_on!=='1'||!S.pm_url||!S.cd_date||!document.body.classList.contains('go'))return;
+ try{if(localStorage.getItem('pmDone')===S.pm_url+'|'+S.cd_date)return}catch(e){}
+ if(PM.state==='done')return;const el=(Date.now()-new Date(S.cd_date).getTime())/1000;
+ if(el<-10){if(PM.state==='pre'){PM.state='idle';$('#pm').classList.remove('on');$('#pmv').innerHTML='';document.body.classList.remove('lock')}return}
+ if(el<0){if(PM.state==='idle')pmPre(Math.ceil(-el));else if(PM.state==='pre')$('#pmn').textContent=Math.ceil(-el);return}
+ if(el>(+S.pm_len||7200)+30){PM.state='done';return}
+ if(PM.state==='idle'||PM.state==='pre')pmStart(el)}
+$('#pmx').onclick=()=>pmEnd();$('#pm').oncontextmenu=()=>false;
+$('#pms').onclick=()=>{PM.mute=false;if(PM.yt)pmCmd('unMute');else{const v=$('#pmvid');if(v)v.muted=false}$('#pms').hidden=true};
+addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){return}}if(d&&(d.event==='onError'||(d.event==='onStateChange'&&d.info===0))&&PM.state==='playing')pmEnd()});
 let lastSig='';
 function applyTheme(id){if(!TH[id])id='bad';const sig=id+'|'+S.fx_on+'|'+S.accent+'|'+S.font_mode;if(sig===lastSig)return;lastSig=sig;const t=TH[id],b=document.body,off=S.fx_on==='0';
  b.dataset.theme=id;const fm=S.font_mode==='spears'?'spears':'era';b.dataset.font=fm;try{localStorage.setItem('th',id);localStorage.setItem('fm',fm)}catch(e){}
@@ -519,7 +580,8 @@ function drips(){document.querySelectorAll('.dp').forEach(e=>e.remove());if(docu
  document.querySelectorAll('.ld h1 span').forEach(sp=>{for(let i=0;i<9;i++)mk(sp,6+Math.random()*88)});document.querySelectorAll('.ld .bar').forEach(b=>{for(let i=0;i<8;i++)mk(b,4+Math.random()*92)});
  document.querySelectorAll('.pg h2').forEach(h=>{const n=Math.max(4,Math.round(h.textContent.length*.7));for(let i=0;i<n;i++)mk(h,4+Math.random()*92)})}
 const pad2=n=>String(n).padStart(2,'0'),loc=v=>{if(!v)return'';const d=new Date(v);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
-function cdTick(){const w=$('#cdw'),t=S.cd_date?new Date(S.cd_date).getTime():0;if(S.cd_on!=='1'||!t){w.hidden=true;return}w.hidden=false;let ms=t-Date.now();$('#cdt').textContent=ms>0?S.cd_title:S.cd_done;if(ms<0)ms=0;
+function cdTick(){cdTick0();pmTick()}
+function cdTick0(){const w=$('#cdw'),t=S.cd_date?new Date(S.cd_date).getTime():0;if(S.cd_on!=='1'||!t){w.hidden=true;return}w.hidden=false;let ms=t-Date.now();$('#cdt').textContent=ms>0?S.cd_title:S.cd_done;if(ms<0)ms=0;
  [Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60].forEach((n,i)=>{const e=$('#cd'+i),v=pad2(n);if(e.textContent!==v){e.textContent=v;e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk')}})}
 setInterval(cdTick,1000);
 $('#t').innerHTML=[...'MJJ RECORDS'].map((c,i)=>c===' '?'<br>':`<span style="transition-delay:${.4+i*.06}s">${c}</span>`).join('');
@@ -551,13 +613,29 @@ const hLabel=()=>{const v=document.querySelector('#hb video'),b=$('#hsnd');if(b&
 const hUn=e=>{if(hDone||!document.body.classList.contains('go')||(e.target.closest&&e.target.closest('#hsnd')))return;const v=document.querySelector('#hb video');if(!v||S.hero_sound==='0')return;hDone=true;hMuted=false;v.muted=false;v.play().catch(()=>{});hLabel()};
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,hUn,{passive:true}));
 function armSound(){const v=document.querySelector('#hb video'),b=$('#hsnd');b.hidden=!v||S.hero_sound==='0';if(!v)return;v.muted=hMuted;hLabel();b.onclick=()=>{hDone=true;hMuted=!hMuted;v.muted=hMuted;if(!hMuted)v.play().catch(()=>{});hLabel()}}
+const isImgU=u=>/\.(png|jpe?g|gif|webp|avif|svg|bmp)(\?|$)/i.test(u||'');
+const HERO_BG=d=>`linear-gradient(90deg,#000a,#0003 65%,transparent),rgba(0,0,0,${d/100})`;
+function lum(el){try{const c=document.createElement('canvas');c.width=32;c.height=18;const x=c.getContext('2d');x.drawImage(el,0,0,32,18);const d=x.getImageData(0,0,32,18).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];return t/(d.length/4)/255}catch(e){return null}}
+function pvInfo(box){if(!box)return;const inf=box.querySelector('.pvi');if(!inf)return;const l=parseFloat(box.dataset.l);if(isNaN(l)){inf.textContent='Preview only. Brightness cannot be measured for this file.';return}
+ const dm=box.querySelector('.pvd')?+((document.querySelector('#dr [name=hero_dim]')||{}).value||0):0,e=l*(1-dm/100),w=e<.28?'Dark':e<.6?'Medium':'Bright';
+ inf.innerHTML=`Brightness: <b>${w}</b> (${Math.round(e*100)}%). ${e<.28?'The white text and red title will stand out.':e<.6?'Text should be readable.':'Text may be hard to read. Raise the dim slider.'}`}
+function pvRender(box,src,kind,o={}){if(!box)return;box.dataset.l='';if(!src||!kind){box.innerHTML='';return}
+ box.innerHTML=`<div class="pvb"><div class="pvm">${kind==='video'?`<video src="${esc(src)}" crossorigin="anonymous" muted loop playsinline autoplay></video>`:`<img src="${esc(src)}" crossorigin="anonymous" alt="">`}</div>${o.text?`<div class="pvd" style="background:${HERO_BG(o.dim||0)}"></div><div class="pvt"><b>MJJ RECORDS</b><span>Roblox Concert Recreations</span></div>`:''}</div><div class="pvi">Checking brightness...</div>`;
+ const m=box.querySelector('video,img'),inf=box.querySelector('.pvi'),go=()=>{const l=lum(m);box.dataset.l=l==null?'':l;pvInfo(box)};let retried=false;
+ m.onerror=()=>{if(!retried&&m.getAttribute('crossorigin')!==null){retried=true;m.removeAttribute('crossorigin');m.src=src;return}inf.textContent='Could not preview this file'};
+ if(m.tagName==='VIDEO'){m.onloadeddata=()=>{try{m.currentTime=Math.min(1,(m.duration||2)/2)}catch(e){go()}};m.onseeked=go}else m.onload=go}
+function pvInit(){const hp=$('#hpv'),ip=$('#ipv'),pp=$('#pmpv');
+ if(pp&&S.pm_url){const u=fixMedia(S.pm_url);if(vid(u))pvRender(pp,u,'video');else if(ytThumb(u))pvRender(pp,ytThumb(u),'image')}
+ if(hp&&S.hero){const u=fixMedia(S.hero);if(vid(u)||isImgU(u))pvRender(hp,u,vid(u)?'video':'image',{text:1,dim:+S.hero_dim||0});else if(heroEmb(u))hp.innerHTML='<div class="pvi">This is a YouTube or Vimeo link, so no preview box is available. It loops on the site.</div>'}
+ if(ip&&S.intro_url){const u=fixMedia(S.intro_url);if(vid(u))pvRender(ip,u,'video')}}
+$('#dr').addEventListener('input',e=>{if(e.target.name==='hero_dim'){const d=$('#hpv .pvd');if(d)d.style.background=HERO_BG(e.target.value);pvInfo($('#hpv'))}});
 const warm=()=>{[...photos.slice(0,30).map(x=>x.thumb||x.url),...news.slice(0,6).map(x=>x.image),...shows.slice(0,6).map(x=>x.cover)].filter(u=>u&&!vid(u)).forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
 const fade=()=>document.querySelectorAll('.gal img,.card .m img,.ab .fr img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ok')});
 function render(){applyTheme(S.theme||'bad');
  $('#tag').textContent=S.tagline;$('#at').textContent=S.about_title;$('#ap').textContent=S.about;$('#ai').innerHTML=S.about_img?med(S.about_img):'';$('#ai').style.display=S.about_img?'':'none';
  $('#cp').textContent=S.contact;$('#em').textContent=S.email;$('#em').href='mailto:'+S.email;$('#dc').href=$('#cd').href=S.discord;
  $('#ex').innerHTML=(S.extra||'').split('\n').filter(l=>l.trim()).map(l=>{const [k,...v]=l.split('|'),val=v.join('|').trim();return `<div>${esc(k.trim())}<b>${/^https?:/.test(val)?`<a href="${esc(val)}" target="_blank">${esc(val)}</a>`:esc(val)}</b></div>`}).join('');
- document.body.classList.toggle('hv',!!S.hero&&(vid(S.hero)||!!heroEmb(S.hero))&&S.hero_char!=='1');
+ document.querySelector('.hero').style.setProperty('--hdim',(+S.hero_dim||0)/100);document.body.classList.toggle('hv',!!S.hero&&(vid(S.hero)||!!heroEmb(S.hero))&&S.hero_char!=='1');
  $('#hb').innerHTML=!S.hero?'':vid(S.hero)?`<video class="hbg hvid" src="${esc(fixMedia(S.hero))}" autoplay muted loop playsinline preload="auto"></video>`:heroEmb(S.hero)?`<iframe class="hbf" src="${esc(heroEmb(S.hero))}" allow="autoplay; fullscreen" tabindex="-1"></iframe>`:`<img class="hbg" src="${esc(S.hero)}" alt="">`;
  armSound();
  const card=(x,i,k)=>`<div class="card rv" data-k="${k}" data-i="${i}"><div class="m">${med(x.image||x.cover||ytThumb(x.media))}</div>${x.media?`<div class="wb"><i class="tri"></i><span>${x.playlist?'Watch video':plId(x.media)&&!/[?&]v=/.test(x.media)?'Watch playlist':'Watch show'}</span></div>`:''}<div class="t"><h3>${esc(x.title)}</h3><p>${esc(x.body||x.description)}</p></div></div>`;
@@ -645,7 +723,13 @@ async function del(table,ids){const rows=({news,shows,photos,respects:resp,codes
  if(n<ids.length)throw new Error(`Only ${n} of ${ids.length} deleted - blocked by permissions. Run supabase-setup.sql again and log in again`);
  const fs=rows.flatMap(r=>[r.url,r.thumb,r.image,r.cover,r.media].map(pth).filter(Boolean));if(fs.length)await sb.storage.from('media').remove(fs)}
 const rdy=()=>{const el=$('#rdy');if(!el)return;const n=PD.photos.length+PD.folder.length;el.innerHTML=n?`<b>${n}</b> file${n>1?'s':''} ready. Press Upload. <button type="button" data-clr="1">CLEAR</button>`:''};
-$('#dr').addEventListener('change',e=>{const t=e.target;if(t.name==='font')document.body.dataset.font=t.value;if(t.type==='file'&&(t.name==='photos'||t.name==='folder')){PD[t.name]=[...t.files];rdy()}});
+$('#dr').addEventListener('change',e=>{const t=e.target;
+ if(t.type==='file'&&!['photos','folder'].includes(t.name)){const f0=t.files[0],src=f0?URL.createObjectURL(f0):'',k=f0?(f0.type.startsWith('video')?'video':f0.type.startsWith('image')?'image':''):'';
+  if(t.name==='hero')pvRender($('#hpv'),src,k,{text:1,dim:+((document.querySelector('#dr [name=hero_dim]')||{}).value||0)});
+  else if(t.name==='intro_file')pvRender($('#ipv'),src,k);
+  else if(t.name==='pm_file')pvRender($('#pmpv'),src,k);
+  else{let bx=t.nextElementSibling;if(!bx||!bx.classList.contains('pvs')){bx=document.createElement('div');bx.className='pvs';t.after(bx)}bx.innerHTML=!f0?'':k==='video'?`<video src="${src}" muted loop playsinline autoplay></video>`:k==='image'?`<img src="${src}" alt="">`:`<p class="cur">${esc(f0.name)}</p>`}}
+ if(t.name==='hero_link'){const u=fixMedia(fixLink(t.value));if(vid(u)||isImgU(u))pvRender($('#hpv'),u,vid(u)?'video':'image',{text:1,dim:+((document.querySelector('#dr [name=hero_dim]')||{}).value||0)})}if(t.name==='font')document.body.dataset.font=t.value;if(t.type==='file'&&(t.name==='photos'||t.name==='folder')){PD[t.name]=[...t.files];rdy()}});
 async function mkThumb(f){try{if(!/^image\//.test(f.type)||/svg|gif/.test(f.type))return null;const b=await createImageBitmap(f),k=Math.min(1,900/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return bl?new File([bl],'t.jpg',{type:'image/jpeg'}):null}catch(e){return null}}
 async function fixThumbs(){const L=photos.filter(x=>!x.thumb&&!vid(x.url));let n=0,bad=0;if(!L.length)return st('All photos already have thumbnails');
  for(const x of L){st(`Making thumbnails ${++n} of ${L.length}...`);try{const t=await mkThumb(await (await fetch(x.url)).blob());if(!t)continue;const tp='thumbs/'+(pth(x.url)||x.id).replace(/\.\w+$/,'').replace(/[^\w\/\-]/g,'_')+'.jpg';await chk(sb.from('photos').update({thumb:await up(t,tp)}).eq('id',x.id))}catch(e){bad++;console.error(e)}}
@@ -671,17 +755,26 @@ const up=async(f,path)=>{const n=path||(Date.now()+'-'+clean(f.name));
  return sb.storage.from('media').getPublicUrl(n).data.publicUrl};
 const inp=(l,n,v='',t='')=>`<label>${l}</label>`+(t==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:t==='f'?`<input type="file" name="${n}" ${n==='photos'?'multiple accept="image/*,video/*"':n==='media'?'':'accept="image/*,video/*"'}>`:`<input name="${n}" value="${esc(v)}">`);
 const list=(a,f)=>a.map(x=>`<div class="row"><span>${f(x)}</span><span><button data-e="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('');
-const PHT={codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words, contact details and the home background.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
+const PHT={premiere:['Premiere','When the countdown reaches zero, the whole site plays this video at the same time for everyone.'],home:['Home page','Upload a looping video or a background image. The preview box shows how dark or bright it is, with the site title on top.'],codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words and contact details.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
 const ph=()=>`<div class="ph"><h1>${PHT[tab][0]}</h1><p>${PHT[tab][1]}</p></div>`;
 function drawer(){
- $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+[['site','Site content'],['theme','Theme and countdown'],['intro','Intro video'],['codes','Redeem codes'],['news','News'],['shows','Shows'],['photos','Photos'],['respects','Tributes']].map(([t,l])=>`<button class="${t===tab?'a':''}" data-t="${t}">${l}</button>`).join('')+'<div style="flex:1"></div><button data-close="1">View site</button><button data-out="1">Log out</button>';
+ $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+[['site','Site content'],['home','Home page'],['theme','Theme and countdown'],['premiere','Premiere'],['intro','Intro video'],['codes','Redeem codes'],['news','News'],['shows','Shows'],['photos','Photos'],['respects','Tributes']].map(([t,l])=>`<button class="${t===tab?'a':''}" data-t="${t}">${l}</button>`).join('')+'<div style="flex:1"></div><button data-close="1">View site</button><button data-out="1">Log out</button>';
  let h='';const e=(tab==='news'?news:tab==='shows'?shows:[]).find(x=>x.id===ed)||{};
- if(tab==='site')h=`<form>${inp('Home tagline','tagline',S.tagline)}${inp('About page title','about_title',S.about_title)}${inp('About us text','about',S.about,'ta')}${inp('About image / video','about_img','','f')}${S.about_img?'<label><input type="checkbox" name="rm_about_img">Remove current about image</label>':''}${inp('Contact email','email',S.email)}${inp('Contact text','contact',S.contact,'ta')}${inp('Extra contact lines (Label | value, one per line)','extra',S.extra,'ta')}${inp('Discord link','discord',S.discord)}<label style="margin-top:22px">Home page video (replaces Michael) or background image</label><input type="file" name="hero" accept="image/*,video/*">
+ if(tab==='premiere')h=`<form><label><input type="checkbox" name="pm_on" ${S.pm_on==='1'?'checked':''}>Play a premiere for the whole site when the countdown reaches zero</label>
+<p class="cur">${S.cd_date?'Starts at: '+esc(new Date(S.cd_date).toLocaleString())+'. Change the date in Theme and countdown.':'No countdown date is set yet. Set one in Theme and countdown first.'} For the last 10 seconds every visitor sees a big countdown, then the video starts. People who arrive late join part way through.</p>
+<label>Upload the video (any size or shape)</label><input type="file" name="pm_file" accept="video/*"><div id="pmpv" class="pvx"></div>
+<label>...or paste a YouTube link (plays as a plain video, without the YouTube player or buttons)</label><input name="pm_link" value="${esc(S.pm_url&&!pth(S.pm_url)?S.pm_url:'')}">
+<label>Video length (optional, for example 3:45). Helps people who arrive late.</label><input name="pm_len" value="${esc(fmtLen(S.pm_len))}" placeholder="3:45">
+<label><input type="checkbox" name="pm_skip" ${S.pm_skip==='1'?'checked':''}>Let viewers skip the premiere</label>
+${S.pm_url?`<p class="cur">Current premiere video: ${esc(S.pm_url.slice(0,90))}</p><label><input type="checkbox" name="pm_rm">Remove the current premiere video</label>`:''}
+<button class="btn">Save premiere</button> <button type="button" class="btn" data-pmtest="1" style="background:#111">Test premiere now</button></form>`;
+ if(tab==='home')h=`<form><label>Home page video (replaces Michael) or background image</label><input type="file" name="hero" accept="image/*,video/*"><div id="hpv" class="pvx"></div><label>Dim the video (0 = no dimming). Use this if the video is too bright for the text.</label><input type="range" name="hero_dim" min="0" max="80" value="${S.hero_dim||0}">
 <label>...or paste a video link (direct .mp4, YouTube or Vimeo)</label><input name="hero_link" value="${esc(S.hero&&!pth(S.hero)?S.hero:'')}">
 <label><input type="checkbox" name="hero_sound" ${S.hero_sound!=='0'?'checked':''}>Play the home video with sound (visitors can switch it off)</label>
 <label><input type="checkbox" name="hero_char" ${S.hero_char==='1'?'checked':''}>Keep Michael on top of the video</label>
 ${S.hero?'<label><input type="checkbox" name="rm_hero">Remove the current home video or background</label>':''}
-<p class="cur">The video loops automatically. Files up to 5 GB are supported, but your Supabase plan sets the real limit (Free is 50 MB).</p><button class="btn">Save</button></form>`;
+<p class="cur">The video loops automatically. Files up to 5 GB are supported, but your Supabase plan sets the real limit (Free is 50 MB).</p><button class="btn">Save home page</button> <button type="button" class="btn" data-close="1" style="background:#555">View site</button></form>`;
+ if(tab==='site')h=`<form>${inp('Home tagline','tagline',S.tagline)}${inp('About page title','about_title',S.about_title)}${inp('About us text','about',S.about,'ta')}${inp('About image / video','about_img','','f')}${S.about_img?'<label><input type="checkbox" name="rm_about_img">Remove current about image</label>':''}${inp('Contact email','email',S.email)}${inp('Contact text','contact',S.contact,'ta')}${inp('Extra contact lines (Label | value, one per line)','extra',S.extra,'ta')}${inp('Discord link','discord',S.discord)}<button class="btn">Save</button></form>`;
  if(tab==='codes'){const e=codes.find(x=>x.id===ed)||{};h=`<form><label>Code (what people type)</label><div style="display:flex;gap:10px"><input name="code" value="${esc(e.code)}" placeholder="e.g. BADTOUR26" style="text-transform:uppercase"><button type="button" class="btn" data-gen="1" style="margin:0;background:#111">Random</button></div>
 ${inp('Message people see when the code works','message',e.message,'ta')}${inp('Link to give them (optional)','link',e.link)}${inp('Image people can download (optional)','cimg','','f')}${e.image?'<label><input type="checkbox" name="rm_cimg">Remove the attached image</label>':''}
 <label>How many people can claim it (leave empty for no limit)</label><input type="number" min="1" name="max" value="${e.max_claims??''}">
@@ -689,7 +782,7 @@ ${inp('Message people see when the code works','message',e.message,'ta')}${inp('
 <button class="btn">${ed?'Save changes':'Create code'}</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>
 <div class="cds">${codes.map(x=>{const full=x.max_claims!=null&&x.claim_count>=x.max_claims;return `<div class="cd${x.active&&!full?'':' off'}"><div><b>${esc(x.code)}</b><span class="bd">${!x.active?'PAUSED':full?'FULL':'ACTIVE'}</span></div>${x.image?`<img src="${esc(x.image)}" alt="" style="width:100%;max-height:120px;object-fit:cover;border-radius:10px">`:''}<div class="cn">${x.claim_count} / ${x.max_claims??'no limit'} claimed</div><p>${esc(x.message)}</p>${x.link?`<small>${esc(x.link)}</small>`:''}<span><button data-cc="${esc(x.code)}">COPY</button><button data-e="${x.id}">EDIT</button><button data-tog="${x.id}">${x.active?'PAUSE':'RESUME'}</button><button data-rc="${x.id}">RESET CLAIMS</button><button data-d="${x.id}">DELETE</button></span></div>`}).join('')||'<p style="opacity:.6">No codes yet. Create your first one above.</p>'}</div>`}
  if(tab==='intro')h=`<form><label><input type="checkbox" name="i_on" ${S.intro_on==='1'?'checked':''}>Play an intro video before visitors enter the site</label>
-<label>Upload a video (any size, any shape)</label><input type="file" name="intro_file" accept="video/*">
+<label>Upload a video (any size, any shape)</label><input type="file" name="intro_file" accept="video/*"><div id="ipv" class="pvx"></div>
 <label>...or paste a link (YouTube, Vimeo, Google Drive or a direct .mp4)</label><input name="intro_link" value="${esc(S.intro_url&&!pth(S.intro_url)?S.intro_url:'')}">
 ${S.intro_url?`<p class="cur">Current intro: ${esc(S.intro_url.slice(0,90))}</p><label><input type="checkbox" name="i_rm">Remove the current intro</label>`:''}
 <label><input type="checkbox" name="i_once" ${S.intro_once==='1'?'checked':''}>Only show it once per visitor (they can always skip it)</label>
@@ -707,7 +800,7 @@ ${inp('Countdown title','cd_title',S.cd_title)}<label>Date and time</label><inpu
  if(tab==='shows')h=`<form>${inp('Show title','title',e.title)}${inp('Description','description',e.description,'ta')}${inp('Cover image','cover','','f')}${e.cover?'<label><input type="checkbox" name="rm_cover">Remove the current cover</label>':''}${inp('Show video / big file','media','','f')}${e.media&&pth(e.media)?'<label><input type="checkbox" name="rm_media">Remove the uploaded show file</label>':''}${inp('…or paste a video link (YouTube, Vimeo, Drive or .mp4). It plays on the site.','mediaurl',e.media&&!pth(e.media)?e.media:'')}<button class="btn">${ed?'Update':'Add'} show</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>`+list(shows,x=>esc(x.title)+(x.playlist?' - '+esc(x.playlist):''))+`<form id="plf2"><label>Import a YouTube playlist</label><input name="pl_url" placeholder="Paste a playlist link"><label>YouTube API key (optional, most reliable. Kept only in this browser)</label><input name="pl_key" value="${esc(ytKey())}" placeholder="Optional"><p class="cur">Every video in the playlist is added to the Shows page under the playlist name, and each one plays like a normal show. You can edit or delete any of them afterwards.</p><button class="btn">Import all videos</button></form>`+(()=>{const m=new Map();shows.filter(x=>x.playlist_id).forEach(x=>{const o=m.get(x.playlist_id)||{n:x.playlist,c:0};o.c++;m.set(x.playlist_id,o)});return m.size?`<div class="row" style="margin:10px 0"><span><b>Playlists on the site</b></span></div>`+[...m].map(([id,o])=>`<div class="row"><span>${esc(o.n)} (${o.c} videos)</span><span><button data-plr="${id}">REFRESH</button><button data-pld="${id}">DELETE ALL</button></span></div>`).join(''):''})();
  if(tab==='photos'){const pe=ed?photos.find(x=>x.id===ed):null;h=(pe?`<form id="pef"><label>Editing this ${vid(pe.url)?'video':'photo'}</label>${vid(pe.url)?'':`<img src="${esc(pe.thumb||pe.url)}" style="max-width:240px;border-radius:10px;display:block" alt="">`}${inp('Caption','caption',pe.caption)}${inp('Folder / section name','folder',pe.folder)}${inp('Replace the file (optional)','repl','','f')}<button class="btn">Save changes</button> <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button></form>`:'')+`<form>${inp('Upload photos or videos (many at once)','photos','','f')}<label>Or upload a whole folder (subfolder names are kept)</label><input type="file" name="folder" webkitdirectory multiple><div id="rdy"></div><button class="btn">Upload</button></form><div class="row" style="margin-bottom:14px"><span>${photos.length} items</span><span><button data-thumbs="1">MAKE THUMBNAILS</button><button data-all="1">SELECT ALL</button><button data-dsel="1">DELETE SELECTED</button></span></div><div class="pgrid">${photos.map(x=>`<div class="pc"><label class="ck"><input type="checkbox" data-s="${x.id}"></label>${vid(x.url)?'<div class="vv">VIDEO</div>':`<img src="${esc(x.thumb||x.url)}" loading="lazy" alt="">`}<small>${esc(x.folder||'')} ${esc(x.caption)}</small><span><button data-pe="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('')}</div>`}
  if(tab==='respects')h='<p style="font-size:14px;opacity:.7">Remove any tribute that should not be on the wall.</p>'+resp.map(x=>`<div class="row"><span>“${esc(x.message)}” — ${esc(x.name||'Anonymous')}</span><button data-d="${x.id}">DELETE</button></div>`).join('');
- $('#dr .body').innerHTML=ph()+h;rdy()}
+ $('#dr .body').innerHTML=ph()+h;rdy();pvInit()}
 $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.t){applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;PD={photos:[],folder:[]};if(tab==='codes')await loadCodes();drawer()}
  if(d.clr){PD={photos:[],folder:[]};drawer()}
@@ -716,6 +809,7 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.pe){ed=d.pe;drawer();$('#dr .body').scrollTop=0}
  if(d.gen){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';document.querySelector('#dr [name=code]').value=Array.from({length:8},()=>a[Math.random()*a.length|0]).join('')}
  if(d.cc){try{navigator.clipboard.writeText(d.cc)}catch(_){}st('Copied '+d.cc)}
+ if(d.pmtest){$('#dr').classList.remove('on');pmTest()}
  if(d.pintro){$('#dr').classList.remove('on');playIntro(true)}
  if(d.out){await sb.auth.signOut();$('#dr').classList.remove('on')}
  if(d.e){ed=d.e;drawer();$('#dr .body').scrollTop=0}
@@ -732,14 +826,22 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.c){const c=prompt('Caption');if(c!==null){await ath();await chk(sb.from('photos').update({caption:c}).eq('id',d.c));await load()}}}catch(x){st(fe(x))}});
 $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));st('Saving…');let note='';
  try{await ath();
-  if(tab==='site'){const r=['tagline','about_title','about','email','contact','extra','discord'].map(k=>({key:k,value:v[k]}));for(const k of['hero','about_img']){if(f[k].files[0]){r.push({key:k,value:await up(f[k].files[0])});const q0=pth(S[k]);if(q0)sb.storage.from('media').remove([q0])}else if(v['rm_'+k]){r.push({key:k,value:''});const q=pth(S[k]);if(q)sb.storage.from('media').remove([q])}}if(!f.hero.files[0]&&!v.rm_hero&&v.hero_link&&v.hero_link.trim()&&fixMedia(fixLink(v.hero_link))!==S.hero)r.push({key:'hero',value:fixMedia(fixLink(v.hero_link))});r.push({key:'hero_sound',value:v.hero_sound?'1':'0'},{key:'hero_char',value:v.hero_char?'1':''});await chk(sb.from('site').upsert(r))}
+  if(tab==='site'){const r=['tagline','about_title','about','email','contact','extra','discord'].map(k=>({key:k,value:v[k]}));for(const k of['about_img']){if(f[k].files[0]){r.push({key:k,value:await up(f[k].files[0])});const q0=pth(S[k]);if(q0)sb.storage.from('media').remove([q0])}else if(v['rm_'+k]){r.push({key:k,value:''});const q=pth(S[k]);if(q)sb.storage.from('media').remove([q])}}await chk(sb.from('site').upsert(r))}
   else if(tab==='shows'&&f.id==='plf2'){const r=await importPl(v.pl_url,(v.pl_key||'').trim());note=`Added ${r.added} of ${r.total} videos to "${r.name}"`}
   else if(tab==='codes'){const o={code:(v.code||'').trim(),message:v.message||'',link:fixLink(v.link),max_claims:v.max?Math.max(1,parseInt(v.max)||1):null,active:!!v.active};if(!o.code)throw new Error('Type a code first');
    {const old=codes.find(x=>x.id===ed)||{};let img=old.image||'';const cf=f.cimg.files[0];const q=pth(old.image);
     if(cf){img=await up(cf,'codes/'+(crypto.randomUUID?crypto.randomUUID():Date.now())+'-'+clean(cf.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_cimg){if(q)sb.storage.from('media').remove([q]);img=''}
     o.image=img}
    await chk(ed?sb.from('codes').update(o).eq('id',ed):sb.from('codes').insert(o));ed=null;note='Code saved'}
-  else if(tab==='intro'){let u=S.intro_url||'';if(v.i_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}if(f.intro_file.files[0])u=await up(f.intro_file.files[0]);else if(v.intro_link&&v.intro_link.trim())u=fixMedia(fixLink(v.intro_link));await chk(sb.from('site').upsert([{key:'intro_on',value:v.i_on?'1':''},{key:'intro_url',value:u},{key:'intro_once',value:v.i_once?'1':''}]))}
+  else if(tab==='home'){const r=[];
+   if(f.hero.files[0]){r.push({key:'hero',value:await up(f.hero.files[0])});const q0=pth(S.hero);if(q0)sb.storage.from('media').remove([q0])}
+   else if(v.rm_hero){r.push({key:'hero',value:''});const q=pth(S.hero);if(q)sb.storage.from('media').remove([q])}
+   else if(v.hero_link&&v.hero_link.trim()&&fixMedia(fixLink(v.hero_link))!==S.hero)r.push({key:'hero',value:fixMedia(fixLink(v.hero_link))});
+   r.push({key:'hero_dim',value:String(v.hero_dim||0)},{key:'hero_sound',value:v.hero_sound?'1':'0'},{key:'hero_char',value:v.hero_char?'1':''});await chk(sb.from('site').upsert(r))}
+  else if(tab==='premiere'){let u=S.pm_url||'';if(v.pm_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}
+   if(f.pm_file.files[0]){const q=pth(u);u=await up(f.pm_file.files[0]);if(q)sb.storage.from('media').remove([q])}else if(!v.pm_rm&&v.pm_link&&v.pm_link.trim())u=fixMedia(fixLink(v.pm_link));
+   await chk(sb.from('site').upsert([{key:'pm_on',value:v.pm_on?'1':''},{key:'pm_url',value:u},{key:'pm_len',value:String(parseLen(v.pm_len))},{key:'pm_skip',value:v.pm_skip?'1':''}]))}
+  else if(tab==='intro'){let u=S.intro_url||'';if(v.i_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}if(f.intro_file.files[0])u=await up(f.intro_file.files[0]);else if(!v.i_rm&&v.intro_link&&v.intro_link.trim())u=fixMedia(fixLink(v.intro_link));await chk(sb.from('site').upsert([{key:'intro_on',value:v.i_on?'1':''},{key:'intro_url',value:u},{key:'intro_once',value:v.i_once?'1':''}]))}
   else if(tab==='theme'){const r=[{key:'theme',value:document.body.dataset.theme},{key:'font_mode',value:v.font==='spears'?'spears':'era'},{key:'accent',value:v.acc_on?v.accent:''},{key:'fx_on',value:v.fx?'1':'0'},{key:'cd_on',value:v.cd_on?'1':''},{key:'cd_title',value:v.cd_title||''},{key:'cd_date',value:v.cd_date?new Date(v.cd_date).toISOString():''},{key:'cd_done',value:v.cd_done||''}];await chk(sb.from('site').upsert(r))}
   else if(tab==='photos'&&f.id==='pef'){const old=photos.find(x=>x.id===ed)||{},o={caption:v.caption||'',folder:v.folder||''},nf=f.repl.files[0];
    if(nf){o.url=await up(nf);o.thumb='';const t=await mkThumb(nf);if(t){try{o.thumb=await up(t,'thumbs/'+Date.now()+'-'+clean(nf.name).replace(/\.\w+$/,'')+'.jpg')}catch(_){}}}
