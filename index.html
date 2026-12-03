@@ -414,6 +414,7 @@ body.hv[data-pg=home] nav:not(.sc) :is(a.l,.ent,#mb){color:#fff;border-color:#ff
 #pmx{top:24px;right:24px}#pms{bottom:28px;right:24px}
 #pmx:hover,#pms:hover{background:var(--red);color:var(--onred);border-color:var(--red)}
 #pmx[hidden],#pms[hidden]{display:none}
+#dr .clp{background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:22px;box-shadow:0 8px 26px #0000000d}
 </style></head>
 <body class="lock" data-pg="home" data-theme="bad"><script>try{document.body.dataset.theme=localStorage.getItem("th")||"bad";document.body.dataset.font=localStorage.getItem("fm")||"era"}catch(e){}</script>
 
@@ -442,7 +443,7 @@ body.hv[data-pg=home] nav:not(.sc) :is(a.l,.ent,#mb){color:#fff;border-color:#ff
  <form class="rf rv" id="rf"><input id="rn" maxlength="40" placeholder="Your name (optional)"><textarea id="rt" rows="3" maxlength="280" placeholder="Write your tribute to Michael…" required></textarea><div class="bt"><span id="cc">0 / 280</span><button class="btn">Pay respects</button></div><div id="rm"></div></form>
  <div class="cnt rv"><b id="cn2">0</b><span>VOICES — AND COUNTING</span></div><div class="wall" id="wl"></div></div>
 <div class="pg" data-p="redeem"><div class="ey rv">06 — Redeem</div><h2 class="rv">Redeem a code</h2>
- <form class="rf rv" id="rdf"><input id="rdc" maxlength="40" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" required><button class="btn">Redeem</button><div id="rm2"></div></form>
+ <form class="rf rv" id="rdf"><input id="rdc" maxlength="40" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" required><input id="rdu" maxlength="40" placeholder="Your Discord username (so we know it is you)" autocomplete="off" autocapitalize="none" required><button class="btn">Redeem</button><div id="rm2"></div></form>
  <div class="rdr" id="rdr" hidden></div></div>
 <div class="pg" data-p="contact"><div class="ey rv">06 — Contacts</div><h2 class="rv">Contact us</h2><div class="ct"><a class="big rv" id="em"></a><p class="rv" id="cp"></p><div class="ex rv" id="ex"></div><a class="btn rv" id="cd" href="#" target="_blank" rel="noopener" style="justify-self:start">Join our Discord</a></div></div>
 </main>
@@ -707,15 +708,19 @@ const fe=x=>'Error: '+(x.message||x)+(/duplicate key/i.test(x.message||'')?' - t
 const ath=async()=>{const {data}=await sb.auth.getSession();if(!data.session){setAdm(false);$('#dr').classList.remove('on');$('#lo').classList.add('on');throw new Error('Session expired — please log in again')}};
 let PD={photos:[],folder:[]};
 const pth=u=>{const m=String(u||'').match(/\/object\/public\/media\/(.+?)(\?|$)/);return m?decodeURIComponent(m[1]):null};
+let CL=null;
 async function loadCodes(){const r=await sb.from('codes').select('*').order('created_at',{ascending:false});codes=r.data||[]}
 const fixLink=l=>{l=(l||'').trim();return l&&!/^https?:\/\//i.test(l)?'https://'+l:l};
 const devId=()=>{let d='';try{d=localStorage.getItem('did')||''}catch(e){}if(!d){const m=document.cookie.match(/(?:^|; )did=([^;]+)/);d=m?m[1]:''}if(!d)d=crypto.randomUUID?crypto.randomUUID():'d'+Date.now()+Math.random().toString(36).slice(2);try{localStorage.setItem('did',d)}catch(e){}document.cookie='did='+d+';max-age=315360000;path=/;SameSite=Lax';return d};
 function burst(){const cs=['#c8102e','#ffd60a','#ffffff','#2fd0ff','#e6007e','#7a5cff'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`--x:50%;--y:42%;--dx:${(Math.random()-.5)*900}px;--dy:${(Math.random()-.3)*700}px;--r:${Math.random()*900-450}deg;--c:${cs[i%cs.length]}`;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}}
+try{$('#rdu').value=localStorage.getItem('du')||''}catch(e){}
 $('#rdf').onsubmit=async e=>{e.preventDefault();const m=$('#rm2'),r=$('#rdr');r.hidden=true;
  if(!ok){m.textContent='CONNECT SUPABASE FIRST';return}m.textContent='CHECKING...';
- const {data,error}=await sb.rpc('redeem_code',{p_code:$('#rdc').value,p_device:devId()});
+ const du=$('#rdu').value.trim().replace(/^@/,'');if(!/^[A-Za-z0-9_.#]{2,40}$/.test(du)){m.textContent='ENTER A VALID DISCORD USERNAME';return}
+ try{localStorage.setItem('du',du)}catch(e){}
+ const {data,error}=await sb.rpc('redeem_code',{p_code:$('#rdc').value,p_device:devId(),p_discord:du});
  if(error||!data){m.textContent='SOMETHING WENT WRONG. TRY AGAIN';return}
- if(!data.ok){m.textContent=({invalid:'THAT CODE IS NOT VALID',ended:'SORRY, THIS CODE HAS ENDED',already:'YOU HAVE ALREADY REDEEMED THIS CODE ON THIS DEVICE',too_many:'TOO MANY TRIES. WAIT A FEW MINUTES',device:'COULD NOT IDENTIFY THIS DEVICE'})[data.error]||'NOT VALID';return}
+ if(!data.ok){m.textContent=({invalid:'THAT CODE IS NOT VALID',ended:'SORRY, THIS CODE HAS ENDED',already:'YOU HAVE ALREADY REDEEMED THIS CODE ON THIS DEVICE',too_many:'TOO MANY TRIES. WAIT A FEW MINUTES',device:'COULD NOT IDENTIFY THIS DEVICE',discord:'ENTER A VALID DISCORD USERNAME',discord_used:'THIS DISCORD USER HAS ALREADY REDEEMED THIS CODE'})[data.error]||'NOT VALID';return}
  m.textContent='';$('#rdc').value='';r.innerHTML=`<div class="rdt">CODE REDEEMED</div><p>${esc(data.message||'')}</p>${data.image?`<img class="rdi" src="${esc(data.image)}" alt="">`:''}<div class="rda">${data.image?'<button class="btn" type="button" id="rdd">Download image</button>':''}${data.link&&/^https?:\/\//i.test(data.link)?`<a class="btn" href="${esc(data.link)}" target="_blank" rel="noopener">Open your link</a>`:''}</div>`;r.hidden=false;if(data.image)$('#rdd').onclick=()=>dlFile(data.image);burst()};
 async function dlFile(u){const nm=decodeURIComponent((u.split('?')[0].split('/').pop()||'download').replace(/^[0-9a-f-]{36}-/,''));try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){window.open(u,'_blank')}}
 async function del(table,ids){const rows=({news,shows,photos,respects:resp,codes}[table]||[]).filter(r=>ids.includes(r.id));let n=0;
@@ -775,12 +780,12 @@ ${S.pm_url?`<p class="cur">Current premiere video: ${esc(S.pm_url.slice(0,90))}<
 ${S.hero?'<label><input type="checkbox" name="rm_hero">Remove the current home video or background</label>':''}
 <p class="cur">The video loops automatically. Files up to 5 GB are supported, but your Supabase plan sets the real limit (Free is 50 MB).</p><button class="btn">Save home page</button> <button type="button" class="btn" data-close="1" style="background:#555">View site</button></form>`;
  if(tab==='site')h=`<form>${inp('Home tagline','tagline',S.tagline)}${inp('About page title','about_title',S.about_title)}${inp('About us text','about',S.about,'ta')}${inp('About image / video','about_img','','f')}${S.about_img?'<label><input type="checkbox" name="rm_about_img">Remove current about image</label>':''}${inp('Contact email','email',S.email)}${inp('Contact text','contact',S.contact,'ta')}${inp('Extra contact lines (Label | value, one per line)','extra',S.extra,'ta')}${inp('Discord link','discord',S.discord)}<button class="btn">Save</button></form>`;
- if(tab==='codes'){const e=codes.find(x=>x.id===ed)||{};h=`<form><label>Code (what people type)</label><div style="display:flex;gap:10px"><input name="code" value="${esc(e.code)}" placeholder="e.g. BADTOUR26" style="text-transform:uppercase"><button type="button" class="btn" data-gen="1" style="margin:0;background:#111">Random</button></div>
+ if(tab==='codes'){const e=codes.find(x=>x.id===ed)||{};h=`${CL?`<div class="clp"><div class="row"><span><b>Claims for ${esc(CL.code)}</b> (${CL.rows.length})</span><span><button data-clcsv="1">DOWNLOAD CSV</button><button data-clx="1">CLOSE</button></span></div>${CL.rows.map(r=>`<div class="row"><span>${esc(r.discord||'(no name)')} <small style="opacity:.6">${esc(new Date(r.created_at).toLocaleString())}</small></span><button data-rmc="${r.id}">REMOVE</button></div>`).join('')||'<p class="cur">Nobody has claimed this code yet.</p>'}</div>`:''}<form><label>Code (what people type)</label><div style="display:flex;gap:10px"><input name="code" value="${esc(e.code)}" placeholder="e.g. BADTOUR26" style="text-transform:uppercase"><button type="button" class="btn" data-gen="1" style="margin:0;background:#111">Random</button></div>
 ${inp('Message people see when the code works','message',e.message,'ta')}${inp('Link to give them (optional)','link',e.link)}${inp('Image people can download (optional)','cimg','','f')}${e.image?'<label><input type="checkbox" name="rm_cimg">Remove the attached image</label>':''}
 <label>How many people can claim it (leave empty for no limit)</label><input type="number" min="1" name="max" value="${e.max_claims??''}">
 <label><input type="checkbox" name="active" ${e.id?(e.active?'checked':''):'checked'}>Code is active</label>
 <button class="btn">${ed?'Save changes':'Create code'}</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>
-<div class="cds">${codes.map(x=>{const full=x.max_claims!=null&&x.claim_count>=x.max_claims;return `<div class="cd${x.active&&!full?'':' off'}"><div><b>${esc(x.code)}</b><span class="bd">${!x.active?'PAUSED':full?'FULL':'ACTIVE'}</span></div>${x.image?`<img src="${esc(x.image)}" alt="" style="width:100%;max-height:120px;object-fit:cover;border-radius:10px">`:''}<div class="cn">${x.claim_count} / ${x.max_claims??'no limit'} claimed</div><p>${esc(x.message)}</p>${x.link?`<small>${esc(x.link)}</small>`:''}<span><button data-cc="${esc(x.code)}">COPY</button><button data-e="${x.id}">EDIT</button><button data-tog="${x.id}">${x.active?'PAUSE':'RESUME'}</button><button data-rc="${x.id}">RESET CLAIMS</button><button data-d="${x.id}">DELETE</button></span></div>`}).join('')||'<p style="opacity:.6">No codes yet. Create your first one above.</p>'}</div>`}
+<div class="cds">${codes.map(x=>{const full=x.max_claims!=null&&x.claim_count>=x.max_claims;return `<div class="cd${x.active&&!full?'':' off'}"><div><b>${esc(x.code)}</b><span class="bd">${!x.active?'PAUSED':full?'FULL':'ACTIVE'}</span></div>${x.image?`<img src="${esc(x.image)}" alt="" style="width:100%;max-height:120px;object-fit:cover;border-radius:10px">`:''}<div class="cn">${x.claim_count} / ${x.max_claims??'no limit'} claimed</div><p>${esc(x.message)}</p>${x.link?`<small>${esc(x.link)}</small>`:''}<span><button data-cc="${esc(x.code)}">COPY</button><button data-e="${x.id}">EDIT</button><button data-tog="${x.id}">${x.active?'PAUSE':'RESUME'}</button><button data-vc="${x.id}">VIEW CLAIMS</button><button data-rc="${x.id}">RESET CLAIMS</button><button data-d="${x.id}">DELETE</button></span></div>`}).join('')||'<p style="opacity:.6">No codes yet. Create your first one above.</p>'}</div>`}
  if(tab==='intro')h=`<form><label><input type="checkbox" name="i_on" ${S.intro_on==='1'?'checked':''}>Play an intro video before visitors enter the site</label>
 <label>Upload a video (any size, any shape)</label><input type="file" name="intro_file" accept="video/*"><div id="ipv" class="pvx"></div>
 <label>...or paste a link (YouTube, Vimeo, Google Drive or a direct .mp4)</label><input name="intro_link" value="${esc(S.intro_url&&!pth(S.intro_url)?S.intro_url:'')}">
@@ -802,7 +807,7 @@ ${inp('Countdown title','cd_title',S.cd_title)}<label>Date and time</label><inpu
  if(tab==='respects')h='<p style="font-size:14px;opacity:.7">Remove any tribute that should not be on the wall.</p>'+resp.map(x=>`<div class="row"><span>“${esc(x.message)}” — ${esc(x.name||'Anonymous')}</span><button data-d="${x.id}">DELETE</button></div>`).join('');
  $('#dr .body').innerHTML=ph()+h;rdy();pvInit()}
 $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t){applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;PD={photos:[],folder:[]};if(tab==='codes')await loadCodes();drawer()}
+ if(d.t){applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;CL=null;PD={photos:[],folder:[]};if(tab==='codes')await loadCodes();drawer()}
  if(d.clr){PD={photos:[],folder:[]};drawer()}
  if(d.close)$('#dr').classList.remove('on');
  if(d.cx){ed=null;drawer()}
@@ -816,6 +821,10 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
  try{if(d.th){applyTheme(d.th);document.querySelectorAll('#dr .tc').forEach(c=>c.classList.toggle('a',c.dataset.th===d.th));const r=document.querySelector('#dr [name=font]:checked');if(r)document.body.dataset.font=r.value;await ath();await chk(sb.from('site').upsert([{key:'theme',value:d.th}]));S.theme=d.th;st('Theme set to '+TH[d.th].n+' - live now')}
  if(d.plr){await ath();const r=await importPl('',ytKey(),d.plr);await load();drawer();st(`Refreshed: ${r.added} new videos added`)}
  if(d.pld&&confirm('Delete every video in this playlist from the site?')){await ath();const ids=shows.filter(x=>x.playlist_id===d.pld).map(x=>x.id);await del('shows',ids);await load();drawer();st('Playlist removed')}
+ if(d.vc){await ath();const c0=codes.find(x=>x.id===d.vc);const r=await chk(sb.from('claims').select('*').eq('code_id',d.vc).order('created_at',{ascending:false}));CL={id:d.vc,code:c0.code,rows:r.data||[]};drawer();$('#dr .body').scrollTop=0}
+ if(d.clx){CL=null;drawer()}
+ if(d.clcsv&&CL){const csv='discord,claimed_at,device\n'+CL.rows.map(r=>[r.discord,r.created_at,r.device].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='claims-'+CL.code+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+ if(d.rmc&&CL&&confirm('Remove this claim? It frees one slot.')){await ath();await chk(sb.from('claims').delete().eq('id',d.rmc));const r=await chk(sb.from('claims').select('*').eq('code_id',CL.id).order('created_at',{ascending:false}));CL.rows=r.data||[];await chk(sb.from('codes').update({claim_count:CL.rows.length}).eq('id',CL.id));await loadCodes();drawer();st('Claim removed')}
  if(d.tog){const c0=codes.find(x=>x.id===d.tog);await ath();await chk(sb.from('codes').update({active:!c0.active}).eq('id',d.tog));await loadCodes();drawer();st(c0.active?'Code paused':'Code resumed')}
  if(d.rc&&confirm('Reset the claim count so people can claim this code again?')){await ath();await chk(sb.from('claims').delete().eq('code_id',d.rc));await chk(sb.from('codes').update({claim_count:0}).eq('id',d.rc));await loadCodes();drawer();st('Claims reset')}
  if(d.d&&confirm('Delete this?')){await ath();await del(tab,[d.d]);await load();st('Deleted')}
