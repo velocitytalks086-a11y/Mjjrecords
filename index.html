@@ -538,15 +538,34 @@ body[data-mode=dark][data-theme=offthewall] #loader{background:radial-gradient(c
  .pl2{grid-template-columns:1fr}
 }
 #dm.dmb{min-height:34px;min-width:34px;width:34px;height:34px;padding:0}
+
+/* ---------- MJ Bucks + staff switches ---------- */
+.bkh{display:flex;align-items:baseline;gap:16px;margin-top:4vh}
+.bal{font:clamp(70px,14vw,180px)/1 var(--logo);color:var(--red)}.bkl{font:22px var(--d);letter-spacing:.3em}
+#bkm{min-height:28px;margin-top:10px;color:var(--red);font:20px var(--d)}#bkm.pop{animation:pop .8s var(--ease)}
+.bke{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:3vh}
+.ern{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.ern b{font:28px var(--d);color:var(--red)}
+.bkit.dim{opacity:.55}.bkit .pr{margin-left:auto;font:24px var(--d);color:var(--red);position:relative;z-index:1;transition:color .4s}.bkit:hover .pr{color:var(--onred)}
+.bkit .t small{opacity:.6}
+.ord{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+#bkt{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,40px);z-index:320;background:var(--red);color:var(--onred);padding:14px 26px;font:22px var(--d);letter-spacing:.06em;opacity:0;pointer-events:none;text-align:center;box-shadow:0 14px 40px #0006}
+#bkt b{font-size:30px;margin-right:6px}#bkt small{display:block;font-size:14px;opacity:.85}
+#bkt.on{animation:bkt 3.2s var(--ease) forwards}
+@keyframes bkt{0%{opacity:0;transform:translate(-50%,40px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#dr .swr{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#fff;box-shadow:0 8px 26px #0000000d;margin-bottom:20px;border-left:6px solid #c8102e}
+#dr .swr.on{border-left-color:#1a9c4b}#dr .swr b{display:block;font-size:17px}#dr .swr small{opacity:.65}
+#dr .swr .btn{margin:0}
+@media(max-width:800px){.bal{font-size:90px}.bke{grid-template-columns:1fr}#dr .swr{flex-direction:column;align-items:stretch}}
 </style></head>
 <body class="lock" data-pg="home" data-theme="bad"><script>try{document.body.dataset.theme=localStorage.getItem("th")||"bad";document.body.dataset.font=localStorage.getItem("fm")||"era";document.body.dataset.mode=localStorage.getItem("dm")||"light"}catch(e){}</script>
 
-<canvas id="cn"></canvas><div id="fx"></div><div id="rg"></div><div id="spb"></div>
+<canvas id="cn"></canvas><div id="fx"></div><div id="rg"></div><div id="bkt"></div><div id="spb"></div>
 <div id="loader"><div class="lx" id="lx"></div><div class="ld"><h1><span>MJJ RECORDS</span></h1><div class="bar"><i></i></div><div class="eq"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="pct" id="pct">000</div><div class="ldt" id="ldt"></div></div></div>
 <div id="cv"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div><div id="cvt"></div>
 
 <nav id="nv"><a class="lg" href="#/home">MJJ</a><button id="mb">MENU</button>
-<ul id="nl"><li><a class="l" href="#/about">About Us</a></li><li><a class="l" href="#/news">News</a></li><li><a class="l" href="#/shows">Shows</a></li><li><a class="l" href="#/gallery">Gallery</a></li><li><a class="l" href="#/respects">Pay Respects</a></li><li><a class="l" href="#/suggest">Suggestions</a></li><li id="advli" hidden><a class="l" href="#/advent">Advent</a></li><li><a class="l" href="#/redeem">Redeem</a></li><li><a class="l" href="#/contact">Contacts</a></li><li id="dmli"><button class="dmb" id="dm" aria-label="Switch dark mode"></button></li><li><button class="ent" id="enter">Enter the Universe</button></li></ul></nav>
+<ul id="nl"><li><a class="l" href="#/about">About Us</a></li><li><a class="l" href="#/news">News</a></li><li><a class="l" href="#/shows">Shows</a></li><li><a class="l" href="#/gallery">Gallery</a></li><li><a class="l" href="#/respects">Pay Respects</a></li><li><a class="l" href="#/suggest">Suggestions</a></li><li id="bkli" hidden><a class="l" href="#/bucks">MJ Bucks</a></li><li id="advli" hidden><a class="l" href="#/advent">Advent</a></li><li><a class="l" href="#/redeem">Redeem</a></li><li><a class="l" href="#/contact">Contacts</a></li><li id="dmli"><button class="dmb" id="dm" aria-label="Switch dark mode"></button></li><li><button class="ent" id="enter">Enter the Universe</button></li></ul></nav>
 
 <main>
 <div class="pg home" data-p="home">
@@ -567,6 +586,11 @@ body[data-mode=dark][data-theme=offthewall] #loader{background:radial-gradient(c
  <div class="cnt rv"><b id="cn2">0</b><span>VOICES — AND COUNTING</span></div><div class="wall" id="wl"></div></div>
 <div class="pg" data-p="suggest"><div class="ey rv">Suggestions</div><h2 class="rv">Suggestion box</h2><p class="sgp rv">Have an idea for MJJ Records, a show, the Discord or this website? Tell us. Every suggestion is read by the team.</p>
  <form class="rf rv" id="sgf"><input id="sgd" maxlength="40" placeholder="Your Discord username" autocomplete="off" required><textarea id="sgt" rows="5" maxlength="1000" placeholder="Write your suggestion..." required></textarea><div class="bt"><span id="sgc">0 / 1000</span><button class="btn">Send suggestion</button></div><div id="sgm"></div></form></div>
+<div class="pg" data-p="bucks"><div class="ey rv">MJ Bucks</div><h2 class="rv">MJ Bucks</h2>
+ <div class="bkh rv"><div class="bal" id="bkb"></div><div class="bkl">MJ BUCKS</div></div><div id="bkm"></div><div class="acc rv" id="bka"></div>
+ <h3 class="fh rv">Ways to earn</h3><div class="bke" id="bke"></div>
+ <h3 class="fh rv">Exclusive items</h3><div class="cards" id="bks"></div>
+ <h3 class="fh rv">Your items</h3><div id="bko"></div></div>
 <div class="pg" data-p="advent"><div class="ey rv">Advent</div><div class="advh"><h2 class="rv" id="adt">Michael Jackson Advent Calendar</h2><div id="ads" class="rv"></div></div><div id="adm"></div><div class="adg" id="adg"></div><div class="acc rv" id="ada" style="margin-top:7vh"></div></div>
 <div class="pg" data-p="redeem"><div class="ey rv">06 — Redeem</div><h2 class="rv">Redeem a code</h2>
  <form class="rf rv" id="rdf"><input id="rdc" maxlength="40" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" required><input id="rdu" maxlength="40" placeholder="Your Discord username (so we know it is you)" autocomplete="off" autocapitalize="none" required><button class="btn">Redeem</button><div id="rm2"></div></form>
@@ -636,7 +660,7 @@ document.addEventListener('click',e=>{const pi=e.target.closest('.pi');if(!pi)re
 const ytThumb=u=>{u=String(u||'');let m=u.match(YT);if(m)return `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`:''};
 const aud=u=>/\.(mp3|wav|m4a|aac|flac|ogg)(\?|$)/i.test(u||''),fil=u=>/\.(pdf|zip|rar|7z|docx?|xlsx?|pptx?|txt)(\?|$)/i.test(u||'');
 const med=(u,a='muted loop playsinline preload="metadata"')=>!u?'':vid(u)?`<video src="${esc(u)}" ${a}></video>`:aud(u)?`<audio src="${esc(u)}" controls style="width:100%"></audio>`:fil(u)?`<a class="dl" href="${esc(u)}" target="_blank" download>Download file</a>`:`<img src="${esc(u)}" loading="lazy" decoding="async" onload="this.classList.add('ok')" alt="">`;
-const DEF={tagline:"Roblox Concert Recreations",about_title:"Who we are",about:"MJJ Records recreates legendary concerts inside Roblox. Our most celebrated era is the Bad Tour.",about_img:"",email:"hello@mjjrecords.com",contact:"Bookings, collaborations and questions — reach out or join us on Discord.",extra:"",discord:"https://discord.gg/mjj-records-1175978103412113528",hero:"",intro_on:"",intro_url:"",intro_once:"",pm_on:"",pm_url:"",pm_len:"0",pm_skip:"",pm_title:"",pm_published:"",dark_default:"",adv_on:"",adv_title:"",adv_start:"",adv_lock:"1",adv_perday:"1",adv_total:"0",adv_need:"",theme:"bad",font_mode:"era",accent:"",fx_on:"1",cd_on:"",cd_title:"COMING SOON",cd_date:"",cd_done:"IT IS TIME"};
+const DEF={tagline:"Roblox Concert Recreations",about_title:"Who we are",about:"MJJ Records recreates legendary concerts inside Roblox. Our most celebrated era is the Bad Tour.",about_img:"",email:"hello@mjjrecords.com",contact:"Bookings, collaborations and questions — reach out or join us on Discord.",extra:"",discord:"https://discord.gg/mjj-records-1175978103412113528",hero:"",intro_on:"",intro_url:"",intro_once:"",pm_on:"",pm_url:"",pm_len:"0",pm_skip:"",pm_title:"",pm_published:"",dark_default:"",adv_on:"",adv_title:"",adv_start:"",adv_lock:"1",adv_perday:"1",adv_total:"0",adv_need:"",bk_on:"",bk_start:"100",bk_daily:"5",bk_suggest:"20",bk_tribute:"10",bk_watch:"10",bk_advent:"15",bk_redeem:"10",bk_cap:"0",mod_tabs:"",theme:"bad",font_mode:"era",accent:"",fx_on:"1",cd_on:"",cd_title:"COMING SOON",cd_date:"",cd_done:"IT IS TIME"};
 let S={...DEF},news=[],shows=[],photos=[],resp=[],codes=[],tab='site',ed=null;
 
 const TH={
@@ -717,7 +741,7 @@ async function loadAdvDays(){const r=await sb.from('advent_days').select('*');ad
 async function advLoad(){if(!ok)return;try{const {data}=await sb.rpc('adv_state',{p_token:advTok(),p_device:devId()});if(!data)return;AD.acct=data.account||null;AD.opened={};(data.opened||[]).forEach(o=>{if(o.prize)AD.opened[o.day]=o});advRender()}catch(e){}}
 const advMsg=t=>{const e=$('#adm');e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
 function advRender(){const g=$('#adg');if(!g)return;const off=S.adv_on!=='1'&&!document.body.classList.contains('adm');
- $('#adt').textContent=S.adv_title||'Michael Jackson Advent Calendar';
+ $('#adt').textContent=S.adv_title||'Michael Jackson Advent Calendar';if(S.adv_on!=='1'&&document.body.classList.contains('adm'))advMsg('Preview for staff. The calendar is switched off for visitors.');
  if(off){g.innerHTML='';$('#ada').innerHTML='<p>The advent calendar is not open yet. Check back soon.</p>';$('#ads').textContent='';return}
  const n=Object.keys(AD.opened).length,per=+S.adv_perday,tot=+S.adv_total;
  $('#ads').textContent=`${n} of 25 opened`+(per>0?` | ${per} per day`:'')+(tot>0?` | ${tot} in total`:'');
@@ -725,8 +749,8 @@ function advRender(){const g=$('#adg');if(!g)return;const off=S.adv_on!=='1'&&!d
   :`<button class="btn" id="acopen" type="button">${S.adv_need==='1'?'Make your account to open doors':'Create account or sign in'}</button>`;
  g.innerHTML=Array.from({length:25},(_,i)=>{const d=i+1,o=AD.opened[d],lk=!o&&advLocked(d);
   return `<div class="door${o?' done':''}${lk?' locked':''}" data-n="${d}"><div class="rw">${o?`<small>DAY ${d}</small><b>${esc(o.prize.title||'Opened')}</b>${o.prize.image&&!/\.(mp4|webm|mov)/i.test(o.prize.image)?`<img src="${esc(o.prize.image)}" alt="">`:''}`:''}</div><i class="tp t1"></i><i class="tp t2"></i><span class="num">${d}</span>${lk?`<em class="lkd">Opens ${esc(advDateStr(d))}</em>`:''}</div>`}).join('')}
-function advShow(p,n){const kind=p.kind||'image',qr=String(p.qr_text||p.link||'').trim(),wantQ=(kind==='qr'||kind==='both')&&qr,wantI=p.image&&(kind==='image'||kind==='both');
- $('#lc').innerHTML=`<div class="prz"><div class="pd">DAY ${n}</div><h3>${esc(p.title||'Your prize')}</h3>${p.message?`<p>${esc(p.message)}</p>`:''}${p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:''}${wantQ?'<div class="qrw"><div id="qrb"></div></div>':''}<div class="rda">${wantI?'<button class="btn" type="button" id="pdi">Download image</button>':''}${wantQ?'<button class="btn" type="button" id="pdq">Download QR code</button>':''}${p.link&&/^https?:\/\//i.test(p.link)?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open link</a>`:''}</div></div>`;
+function advShow(p,n,label){const kind=p.kind||'image',qr=String(p.qr_text||p.link||'').trim(),wantQ=(kind==='qr'||kind==='both')&&qr,wantI=p.image&&(kind==='image'||kind==='both');
+ $('#lc').innerHTML=`<div class="prz"><div class="pd">${label||'DAY '+n}</div><h3>${esc(p.title||'Your prize')}</h3>${p.message?`<p>${esc(p.message)}</p>`:''}${p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:''}${wantQ?'<div class="qrw"><div id="qrb"></div></div>':''}<div class="rda">${wantI?'<button class="btn" type="button" id="pdi">Download image</button>':''}${wantQ?'<button class="btn" type="button" id="pdq">Download QR code</button>':''}${p.link&&/^https?:\/\//i.test(p.link)?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open link</a>`:''}</div></div>`;
  $('#lb').classList.add('on');if(wantI)$('#pdi').onclick=()=>dlFile(p.image);
  if(wantQ){if(window.QRCode)new QRCode($('#qrb'),{text:qr,width:220,height:220,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});else $('#qrb').textContent=qr;
   $('#pdq').onclick=()=>{const c=$('#qrb canvas'),im=$('#qrb img'),u=c?c.toDataURL('image/png'):(im?im.src:'');if(!u)return;const a=document.createElement('a');a.href=u;a.download='mjj-advent-day-'+n+'-qr.png';document.body.appendChild(a);a.click();a.remove()}}}
@@ -740,8 +764,9 @@ async function advTap(el,n){
  el.classList.add('busy');const {data,error}=await sb.rpc('adv_open',{p_token:advTok(),p_device:devId(),p_day:n});el.classList.remove('busy');
  if(error||!data){shake(el);advMsg('Something went wrong. Please try again.');return}
  if(!data.ok){shake(el);advMsg(({limit_day:'You have already opened your door for today. Come back tomorrow.',limit_total:'You have opened all the doors you are allowed to.',need_account:'Make your account to open doors.',locked:'This door is not open yet.',empty:'This door is not ready yet. Check back soon.',off:'The calendar is not open yet.'})[data.error]||'This door cannot be opened.');return}
- AD.opened[n]={day:n,prize:data.prize};advMsg('');tear(el);burst();setTimeout(()=>{advShow(data.prize,n);advRender()},1300)}
-document.addEventListener('click',e=>{const d=e.target.closest('.door');if(d&&d.dataset.n)advTap(d,+d.dataset.n);if(e.target.id==='acm'){AD.mode=AD.mode==='sin'?'reg':'sin';advAuthShow()}
+ AD.opened[n]={day:n,prize:data.prize};advMsg('');tear(el);burst();if(data.earned>0)bkToast(data.earned,'Advent door');bkLoad();setTimeout(()=>{advShow(data.prize,n);advRender()},1300)}
+document.addEventListener('click',e=>{const d=e.target.closest('.door');if(d&&d.dataset.n)advTap(d,+d.dataset.n);
+ const bi=e.target.closest('.bkit');if(bi)bkTap(bi.dataset.bi);const ov=e.target.closest('[data-ov]');if(ov){const o=(BK.orders||[]).find(x=>x.id===ov.dataset.ov);if(o)advShow(o.reward,0,'YOUR ITEM')}if(e.target.id==='bkopen'){AD.pend=0;advAuthShow()}if(e.target.id==='acm'){AD.mode=AD.mode==='sin'?'reg':'sin';advAuthShow()}
  if(e.target.id==='acopen'){AD.pend=0;advAuthShow()}
  if(e.target.id==='acg'){AD.guest=true;shut();const n=AD.pend,el=n&&document.querySelector('.door[data-n="'+n+'"]');AD.pend=0;if(el)advTap(el,n)}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='acf')return;e.preventDefault();const r=$('#acr'),sin=AD.mode==='sin';
@@ -749,7 +774,33 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='acf')return;e.pre
  const {data,error}=await sb.rpc(sin?'adv_signin':'adv_register',{p_discord:$('#acd').value,p_pass:$('#acp').value,p_device:devId()});
  if(error||!data){r.textContent='Something went wrong. Please try again.';return}
  if(!data.ok){r.textContent=({discord:'Enter a valid Discord username.',pass:'Choose a password between 4 and 64 characters.',taken:'That Discord name already has an account. Tap "I already have an account" to sign in.',has_account:'This device already has an account.',invalid:'Wrong Discord name or password.',too_many:'Too many tries. Wait a few minutes.',device:'Could not identify this device.'})[data.error]||'Could not continue.';return}
- advSetTok(data.token);AD.acct=data.discord;await advLoad();shut();const pn=AD.pend,pe=pn&&document.querySelector('.door[data-n="'+pn+'"]');AD.pend=0;if(pe)advTap(pe,pn);else advMsg('You are signed in. You can open your doors now.')});
+ advSetTok(data.token);AD.acct=data.discord;await advLoad();await bkLoad();shut();const pn=AD.pend,pe=pn&&document.querySelector('.door[data-n="'+pn+'"]');AD.pend=0;if(pe)advTap(pe,pn);else advMsg('You are signed in. You can open your doors now.')});
+/* ---------- MJ Bucks ---------- */
+let BK={on:false,account:null,balance:0,items:[],orders:[],history:[]},BKW=0,bkOnce=false,bkDaily=false,bkItems=[],BKE=null,BKA=[],BKO=[];
+const bkRules=[['start','Welcome bonus when you make your account'],['daily','Visit the site each day'],['suggest','Send a suggestion'],['tribute','Pay respects (post a tribute)'],['watch','Watch a show'],['advent','Open an advent door'],['redeem','Redeem a code']];
+const bkToast=(n,l)=>{const e=$('#bkt');e.innerHTML=`<b>+${n}</b> MJ Bucks<small>${esc(l||'')}</small>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
+const bkMsg=t=>{const e=$('#bkm');e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
+const bkNav=()=>{const a=document.querySelector('#bkli a');if(a)a.textContent=BK.account?'MJ Bucks '+BK.balance:'MJ Bucks'};
+async function bkLoad(){if(!ok||S.bk_on!=='1')return;try{const {data}=await sb.rpc('bk_state',{p_token:advTok()});if(!data)return;BK={...data};bkRender();if(BK.account&&!bkDaily){bkDaily=true;bkEarn('daily','','Daily visit')}}catch(e){}}
+async function bkEarn(kind,ref,label){if(!ok||S.bk_on!=='1'||!advTok())return;try{const {data}=await sb.rpc('bk_earn',{p_token:advTok(),p_kind:kind,p_ref:ref||''});if(data&&data.ok){if(data.earned>0)bkToast(data.earned,label);if(typeof data.balance==='number'){BK.balance=data.balance;bkNav();bkRender()}}}catch(e){}}
+function bkRender(){const g=$('#bks');if(!g)return;const off=S.bk_on!=='1';
+ if(off){$('#bka').innerHTML='<p>MJ Bucks is not open yet. Check back soon.</p>';$('#bke').innerHTML='';g.innerHTML='';$('#bko').innerHTML='';$('#bkb').textContent='';return}
+ bkNav();$('#bkb').textContent=BK.account?BK.balance:'--';
+ $('#bka').innerHTML=BK.account?`<div class="chip">@${esc(BK.account)}</div><small>Your MJ Bucks stay on this device with your account.</small>`:`<button class="btn" id="bkopen" type="button">Make an account${+S.bk_start>0?' and start with '+(+S.bk_start)+' MJ Bucks':''}</button><small>It is the same Discord account as the advent calendar.</small>`;
+ $('#bke').innerHTML=bkRules.filter(([k])=>+S['bk_'+k]>0).map(([k,l])=>`<div class="ern"><span>${l}</span><b>+${+S['bk_'+k]}</b></div>`).join('')||'<p>Rewards have not been set yet.</p>';
+ g.innerHTML=(BK.items||[]).map(i=>{const sold=i.stock_left!==null&&i.stock_left<=0,lim=i.per_user>0&&i.owned>=i.per_user,poor=BK.account&&BK.balance<i.price;
+  return `<div class="card bkit${sold||lim?' dim':''}" data-bi="${i.id}"><div class="m">${i.image?med(i.image):''}</div><div class="wb"><span>${sold?'Sold out':lim?'You own this':BK.account?(poor?'Need '+(i.price-BK.balance)+' more':'Cash in'):'Make an account'}</span><b class="pr">${i.price}</b></div><div class="t"><h3>${esc(i.title)}</h3><p>${esc(i.description)}</p>${i.stock_left!==null?`<small>${Math.max(i.stock_left,0)} left</small>`:''}</div></div>`}).join('')||'<div class="empty">NO ITEMS YET</div>';
+ $('#bko').innerHTML=(BK.orders||[]).map(o=>`<div class="ord"><span><b>${esc(o.title)}</b> <small>${esc(new Date(o.at).toLocaleDateString())}</small></span><button type="button" class="lk" data-ov="${o.id}">View</button></div>`).join('')||'<p class="empty">Nothing yet.</p>'}
+async function bkTap(id){const it=(BK.items||[]).find(x=>x.id===id);if(!it)return;
+ if(!BK.account){AD.pend=0;advAuthShow();return}
+ if(it.stock_left!==null&&it.stock_left<=0){bkMsg('Sold out.');return}
+ if(it.per_user>0&&it.owned>=it.per_user){bkMsg('You already have this item.');return}
+ if(BK.balance<it.price){bkMsg('You need '+(it.price-BK.balance)+' more MJ Bucks.');return}
+ $('#lc').innerHTML=`<div class="prz"><div class="pd">CASH IN</div><h3>${esc(it.title)}</h3><p>Spend ${it.price} MJ Bucks on this item? You have ${BK.balance}.</p><div class="rda"><button class="btn" id="bkyes" type="button">Yes, cash in</button><button class="btn" id="bkno" type="button" style="background:#555">Cancel</button></div></div>`;$('#lb').classList.add('on');
+ $('#bkno').onclick=shut;
+ $('#bkyes').onclick=async()=>{$('#bkyes').disabled=true;const {data,error}=await sb.rpc('bk_buy',{p_token:advTok(),p_item:id});
+  if(error||!data||!data.ok){shut();bkMsg(({poor:'Not enough MJ Bucks.',soldout:'Sold out.',limit:'You already have this item.',need_account:'Make an account first.',off:'MJ Bucks is closed.',invalid:'This item is not available.'})[data&&data.error]||'Could not cash in.');await bkLoad();return}
+  BK.balance=data.balance;advShow(data.reward,0,'YOUR ITEM');bkLoad()}}
 let SUG=[],SF='open';
 async function loadSug(){if(!ok)return;const r=await sb.from('suggestions').select('*').order('created_at',{ascending:false}).limit(500);if(!r.error)SUG=r.data||[]}
 setInterval(()=>{if(ROLE&&tab==='suggest'&&$('#dr').classList.contains('on'))loadSug().then(drawer)},30000);
@@ -758,9 +809,9 @@ try{$('#sgd').value=localStorage.getItem('du')||''}catch(e){}
 $('#sgf').onsubmit=async e=>{e.preventDefault();const m=$('#sgm');if(!ok){m.textContent='CONNECT SUPABASE FIRST';return}
  const du=$('#sgd').value.trim().replace(/^@/,'');if(!/^[A-Za-z0-9_.#]{2,40}$/.test(du)){m.textContent='ENTER A VALID DISCORD USERNAME';return}
  const tx=$('#sgt').value.trim();if(tx.length<5){m.textContent='WRITE A LITTLE MORE SO WE UNDERSTAND';return}
- m.textContent='SENDING...';const {data,error}=await sb.rpc('submit_suggestion',{p_discord:du,p_text:tx,p_device:devId()});
+ m.textContent='SENDING...';const {data,error}=await sb.rpc('submit_suggestion',{p_discord:du,p_text:tx,p_device:devId(),p_token:advTok()||null});
  if(error||!data||!data.ok){m.textContent=({too_many:'YOU HAVE SENT A FEW ALREADY. TRY AGAIN IN A WHILE',discord:'ENTER A VALID DISCORD USERNAME',text:'WRITE BETWEEN 5 AND 1000 CHARACTERS'})[data&&data.error]||'COULD NOT SEND. TRY AGAIN';return}
- try{localStorage.setItem('du',du)}catch(e){}$('#sgt').value='';$('#sgc').textContent='0 / 1000';m.textContent='THANK YOU. YOUR SUGGESTION WAS SENT TO THE TEAM.';burst()};
+ try{localStorage.setItem('du',du)}catch(e){}$('#sgt').value='';$('#sgc').textContent='0 / 1000';m.textContent='THANK YOU. YOUR SUGGESTION WAS SENT TO THE TEAM.';burst();if(data.earned>0)bkToast(data.earned,'Suggestion sent')};
 function advAuthShow(){const need=S.adv_need==='1',sin=AD.mode==='sin';AD.modal=true;
  $('#lc').innerHTML=`<div class="prz"><div class="pd">${need?'ACCOUNT NEEDED':'YOUR ACCOUNT'}</div><h3>${sin?'Sign in':'Create your account'}</h3><p>Enter your Discord username and a password. It keeps you signed in on this device and remembers which doors you have opened. Nothing else is collected.</p>
  <form id="acf" class="acm"><input id="acd" maxlength="40" placeholder="Discord username" autocomplete="off" required><input id="acp" type="password" maxlength="64" placeholder="Password" autocomplete="${sin?'current-password':'new-password'}" required><button class="btn">${sin?'Sign in':'Create account'}</button></form><div id="acr"></div>
@@ -786,7 +837,7 @@ $('#t').innerHTML=[...'MJJ RECORDS'].map((c,i)=>c===' '?'<br>':`<span style="tra
 $('#mq').textContent=('BAD TOUR / ROBLOX CONCERT RECREATIONS / MJJ RECORDS / ').repeat(8);
 
 /* ===== router with curtain transition ===== */
-const PG=['home','about','news','shows','gallery','respects','suggest','advent','redeem','contact'];let cur='';
+const PG=['home','about','news','shows','gallery','respects','suggest','advent','bucks','redeem','contact'];let cur='';
 const reveal=(all)=>{const r=[...document.querySelectorAll(`.pg[data-p="${cur}"] .rv`)];if(all)r.forEach(e=>{e.classList.remove('in');e.style.transitionDelay='0s'});void document.body.offsetWidth;r.filter(e=>!e.classList.contains('in')).forEach((e,i)=>{e.style.transitionDelay=(Math.min(i,12)*.08+.1)+'s';e.classList.add('in')})};
 function show(p){cur=p;document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.dataset.p===p));document.body.dataset.pg=p;document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#/'+p));$('#nl').classList.remove('o');$('#mb').textContent='MENU';if(document.body.classList.contains('go')&&!$('#pm').classList.contains('on'))document.body.classList.remove('lock');scrollTo(0,0);reveal(true);const hv0=document.querySelector('#hb video');if(hv0){p==='home'?hv0.play().catch(()=>{}):hv0.pause()}if(p==='advent')advLoad()}
 function go(){let p=location.hash.replace('#/','')||'home';if(!PG.includes(p))p='home';if(p===cur)return;
@@ -829,7 +880,7 @@ function pvInit(){const hp=$('#hpv'),ip=$('#ipv'),pp=$('#pmpv');
 $('#dr').addEventListener('input',e=>{if(e.target.name==='hero_dim'){const d=$('#hpv .pvd');if(d)d.style.background=HERO_BG(e.target.value);pvInfo($('#hpv'))}});
 const warm=()=>{[...photos.slice(0,30).map(x=>x.thumb||x.url),...news.slice(0,6).map(x=>x.image),...shows.slice(0,6).map(x=>x.cover)].filter(u=>u&&!vid(u)).forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
 const fade=()=>document.querySelectorAll('.gal img,.card .m img,.ab .fr img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ok')});
-function render(){applyTheme(S.theme||'bad');applyMode();$('#advli').hidden=S.adv_on!=='1'&&!document.body.classList.contains('adm');
+function render(){applyTheme(S.theme||'bad');applyMode();$('#advli').hidden=S.adv_on!=='1';$('#bkli').hidden=S.bk_on!=='1';if(S.bk_on==='1'&&!bkOnce&&ok){bkOnce=true;bkLoad()}
  $('#tag').textContent=S.tagline;$('#at').textContent=S.about_title;$('#ap').textContent=S.about;$('#ai').innerHTML=S.about_img?med(S.about_img):'';$('#ai').style.display=S.about_img?'':'none';
  $('#cp').textContent=S.contact;$('#em').textContent=S.email;$('#em').href='mailto:'+S.email;$('#dc').href=$('#cd').href=S.discord;
  $('#ex').innerHTML=(S.extra||'').split('\n').filter(l=>l.trim()).map(l=>{const [k,...v]=l.split('|'),val=v.join('|').trim();return `<div>${esc(k.trim())}<b>${/^https?:/.test(val)?`<a href="${esc(val)}" target="_blank">${esc(val)}</a>`:esc(val)}</b></div>`}).join('');
@@ -842,7 +893,7 @@ function render(){applyTheme(S.theme||'bad');applyMode();$('#advli').hidden=S.ad
  $('#sc').innerHTML=[...grp.keys()].sort((a,b)=>a===''?-1:b===''?1:a.localeCompare(b,undefined,{numeric:true})).map(k=>`${k?`<h3 class="fh rv">${esc(k)}</h3>`:''}<div class="cards">${grp.get(k).sort((a,b)=>(a[0].pos||0)-(b[0].pos||0)).map(([x,i])=>card(x,i,'s')).join('')}</div>`).join('')||'<div class="empty">SHOWS COMING SOON</div>';
  const gr=new Map();photos.map((x,i)=>[x,i]).reverse().forEach(([x,i])=>{const k=x.folder||'';if(!gr.has(k))gr.set(k,[]);gr.get(k).push([x,i])});
  $('#gl').innerHTML=[...gr.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(k=>`${k?`<h3 class="fh rv">${esc(k)}</h3>`:''}<div class="gal">${gr.get(k).map(([x,i])=>`<figure class="rv" data-p="${i}">${vid(x.url)?med(x.url):`<img src="${esc(x.thumb||x.url)}" ${i<12?'':'loading="lazy" '}decoding="async" onload="this.classList.add('ok')" alt="${esc(x.caption)}">`}</figure>`).join('')}</div>`).join('')||'<div class="empty">PHOTOS COMING SOON</div>';
- wall();warm();reveal();fade();plThumbs();advRender();drips();cdTick();if(ROLE)drawer()}
+ wall();warm();reveal();fade();plThumbs();advRender();bkRender();drips();cdTick();if(ROLE)drawer()}
 
 /* ===== respects wall ===== */
 const FN=["Caveat","Dancing Script","Great Vibes","Spears Font","Playfair Display","Spears Font"],hs=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -860,16 +911,16 @@ $('#rf').onsubmit=async e=>{e.preventDefault();const m=$('#rm');
  if(!row.message){m.textContent='';return}
  const {error}=await sb.from('respects').insert(row);
  if(error){m.textContent=('COULD NOT POST: '+error.message).toUpperCase();console.error(error);return}
- localStorage.setItem('rl',Date.now());$('#rt').value='';$('#cc').textContent='0 / 280';m.textContent='THANK YOU. YOUR WORDS ARE ON THE WALL';add(row);burst()};
+ localStorage.setItem('rl',Date.now());$('#rt').value='';$('#cc').textContent='0 / 280';m.textContent='THANK YOU. YOUR WORDS ARE ON THE WALL';add(row);burst();bkEarn('tribute',row.id,'Tribute posted')};
 
 /* ===== viewer ===== */
 document.addEventListener('click',e=>{
- const c=e.target.closest('.card'),p=e.target.closest('figure[data-p]');
- if(c){const x=(c.dataset.k==='n'?news:shows)[c.dataset.i],m=x.media||x.image||x.cover;
+ const c=e.target.closest('.card[data-k]'),p=e.target.closest('figure[data-p]');
+ if(c){const x=(c.dataset.k==='n'?news:shows)[c.dataset.i],m=x.media||x.image||x.cover;clearTimeout(BKW);if(c.dataset.k==='s'&&x.id)BKW=setTimeout(()=>bkEarn('watch',x.id,'Watching a show'),20000);
   setTimeout(()=>loadPl(m),0);$('#lc').innerHTML=player(m)+`<h3>${esc(x.title)}</h3><p>${esc(x.body||x.description)}</p>`;$('#lb').classList.add('on')}
  else if(p){const x=photos[p.dataset.p];$('#lc').innerHTML=(vid(x.url)?med(x.url,'controls autoplay playsinline'):`<img id="lbi" src="${esc(x.thumb||x.url)}" ${x.thumb?'class="bl"':''} alt="">`)+`<p style="text-align:center;margin-top:12px">${esc(x.caption)}</p>`;$('#lb').classList.add('on');
   if(x.thumb&&!vid(x.url)){const im=new Image();im.onload=()=>{const t=$('#lbi');if(t){t.src=x.url;t.classList.remove('bl')}};im.src=x.url}}});
-const shut=()=>{$('#lb').classList.remove('on');$('#lc').innerHTML='';if(typeof AD!=='undefined')AD.modal=false};
+const shut=()=>{clearTimeout(BKW);$('#lb').classList.remove('on');$('#lc').innerHTML='';if(typeof AD!=='undefined')AD.modal=false};
 $('#lbx').onclick=shut;document.addEventListener('click',e=>{if(e.target.closest('#lbx'))shut()});$('#lb').onclick=e=>{if(e.target.id==='lb')shut()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){shut();$('#lo').classList.remove('on')}});
 
@@ -917,14 +968,14 @@ function burst(){const cs=['#c8102e','#ffd60a','#ffffff','#2fd0ff','#e6007e','#7
 try{$('#rdu').value=localStorage.getItem('du')||''}catch(e){}
 $('#rdf').onsubmit=async e=>{e.preventDefault();const m=$('#rm2'),r=$('#rdr');r.hidden=true;
  if(!ok){m.textContent='CONNECT SUPABASE FIRST';return}m.textContent='CHECKING...';
- const du=$('#rdu').value.trim().replace(/^@/,'');if(!/^[A-Za-z0-9_.#]{2,40}$/.test(du)){m.textContent='ENTER A VALID DISCORD USERNAME';return}
+ const cv0=$('#rdc').value.trim().toLowerCase();const du=$('#rdu').value.trim().replace(/^@/,'');if(!/^[A-Za-z0-9_.#]{2,40}$/.test(du)){m.textContent='ENTER A VALID DISCORD USERNAME';return}
  try{localStorage.setItem('du',du)}catch(e){}
  const {data,error}=await sb.rpc('redeem_code',{p_code:$('#rdc').value,p_device:devId(),p_discord:du});
  if(error||!data){m.textContent='SOMETHING WENT WRONG. TRY AGAIN';return}
  if(!data.ok){m.textContent=({invalid:'THAT CODE IS NOT VALID',ended:'SORRY, THIS CODE HAS ENDED',already:'YOU HAVE ALREADY REDEEMED THIS CODE ON THIS DEVICE',too_many:'TOO MANY TRIES. WAIT A FEW MINUTES',device:'COULD NOT IDENTIFY THIS DEVICE',discord:'ENTER A VALID DISCORD USERNAME',discord_used:'THIS DISCORD USER HAS ALREADY REDEEMED THIS CODE'})[data.error]||'NOT VALID';return}
- m.textContent='';$('#rdc').value='';r.innerHTML=`<div class="rdt">CODE REDEEMED</div><p>${esc(data.message||'')}</p>${data.image?`<img class="rdi" src="${esc(data.image)}" alt="">`:''}<div class="rda">${data.image?'<button class="btn" type="button" id="rdd">Download image</button>':''}${data.link&&/^https?:\/\//i.test(data.link)?`<a class="btn" href="${esc(data.link)}" target="_blank" rel="noopener">Open your link</a>`:''}</div>`;r.hidden=false;if(data.image)$('#rdd').onclick=()=>dlFile(data.image);burst()};
+ m.textContent='';$('#rdc').value='';r.innerHTML=`<div class="rdt">CODE REDEEMED</div><p>${esc(data.message||'')}</p>${data.image?`<img class="rdi" src="${esc(data.image)}" alt="">`:''}<div class="rda">${data.image?'<button class="btn" type="button" id="rdd">Download image</button>':''}${data.link&&/^https?:\/\//i.test(data.link)?`<a class="btn" href="${esc(data.link)}" target="_blank" rel="noopener">Open your link</a>`:''}</div>`;r.hidden=false;if(data.image)$('#rdd').onclick=()=>dlFile(data.image);burst();bkEarn('redeem',cv0,'Code redeemed')};
 async function dlFile(u){const nm=decodeURIComponent((u.split('?')[0].split('/').pop()||'download').replace(/^[0-9a-f-]{36}-/,''));try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){window.open(u,'_blank')}}
-async function del(table,ids){const rows=({news,shows,photos,respects:resp,codes}[table]||[]).filter(r=>ids.includes(r.id));let n=0;
+async function del(table,ids){const rows=({news,shows,photos,respects:resp,codes,bucks_items:bkItems}[table]||[]).filter(r=>ids.includes(r.id));let n=0;
  for(let i=0;i<ids.length;i+=40){const {data,error}=await sb.from(table).delete().in('id',ids.slice(i,i+40)).select('id');if(error)throw error;n+=(data||[]).length}
  if(n<ids.length)throw new Error(`Only ${n} of ${ids.length} deleted - blocked by permissions. Run supabase-setup.sql again and log in again`);
  const fs=rows.flatMap(r=>[r.url,r.thumb,r.image,r.cover,r.media].map(pth).filter(Boolean));if(fs.length)await sb.storage.from('media').remove(fs)}
@@ -961,22 +1012,46 @@ const up=async(f,path)=>{const n=path||(Date.now()+'-'+clean(f.name));
  return sb.storage.from('media').getPublicUrl(n).data.publicUrl};
 const inp=(l,n,v='',t='')=>`<label>${l}</label>`+(t==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:t==='f'?`<input type="file" name="${n}" ${n==='photos'?'multiple accept="image/*,video/*"':n==='media'?'':'accept="image/*,video/*"'}>`:`<input name="${n}" value="${esc(v)}">`);
 const list=(a,f)=>a.map(x=>`<div class="row"><span>${f(x)}</span><span><button data-e="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('');
-const PHT={suggest:['Suggestions','Ideas sent in by visitors. Close one when it is dealt with. Closed ones stay here.'],advent:['Advent calendar','Set what is behind each of the 25 doors and how many doors people can open.'],premiere:['Premiere','When the countdown reaches zero, the whole site plays this video at the same time for everyone.'],home:['Home page','Upload a looping video or a background image. The preview box shows how dark or bright it is, with the site title on top.'],codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words and contact details.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
+const PHT={bucks:['MJ Bucks','Starting amount, how people earn, and the exclusive items they can cash in for.'],modacc:['Mod access','Choose which tabs the mod code can open.'],suggest:['Suggestions','Ideas sent in by visitors. Close one when it is dealt with. Closed ones stay here.'],advent:['Advent calendar','Set what is behind each of the 25 doors and how many doors people can open.'],premiere:['Premiere','When the countdown reaches zero, the whole site plays this video at the same time for everyone.'],home:['Home page','Upload a looping video or a background image. The preview box shows how dark or bright it is, with the site title on top.'],codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words and contact details.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
 const ph=()=>`<div class="ph"><h1>${PHT[tab][0]}</h1><p>${PHT[tab][1]}</p></div>`;
+const swr=(k,name)=>{const on=S[k]==='1';return `<div class="swr ${on?'on':'off'}"><div><b>${name} is ${on?'ON':'OFF'}</b><small>${on?'Visitors can see it and use it.':'Hidden from visitors. Nothing can be used.'}</small></div>${ROLE==='admin'?`<button type="button" class="btn" data-tgl="${k}">${on?'Turn off':'Turn on'}</button>`:''}</div>`};
+const nin=(l,n)=>`<label>${l}</label><input type="number" min="0" name="${n}" value="${esc(S[n])}">`;
+const modOk=t=>t!=='modacc'&&String(S.mod_tabs||'').split(',').map(x=>x.trim()).includes(t);
+async function loadBk(){const a=await sb.from('bucks_items').select('*').order('sort').order('created_at',{ascending:false});if(!a.error)bkItems=a.data||[];
+ const o=await sb.from('bucks_orders').select('*,advent_accounts(discord)').order('created_at',{ascending:false}).limit(100);if(!o.error)BKO=o.data||[];
+ if(ROLE==='admin'){const b=await sb.from('bucks_balances').select('*').order('balance',{ascending:false}).limit(200);if(!b.error)BKA=b.data||[]}}
 function drawer(){
- const TABS=[['site','Site content'],['home','Home page'],['theme','Theme and countdown'],['premiere','Premiere'],['intro','Intro video'],['codes','Redeem codes'],['advent','Advent calendar'],['suggest','Suggestions'],['news','News'],['shows','Shows'],['photos','Photos'],['respects','Tributes']];
- if(ROLE==='mod')tab='suggest';const openN=SUG.filter(x=>x.status==='open').length;
- $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+TABS.filter(([t])=>ROLE!=='mod'||t==='suggest').map(([t,l])=>`<button type="button" class="${t===tab?'a':''}" data-t="${t}">${l}${t==='suggest'&&openN?` <span class="nb">${openN}</span>`:''}</button>`).join('')+'<div class="sp1"></div><button type="button" data-close="1">View site</button><button type="button" data-out="1">Log out</button>';
+ const TABS=[['site','Site content'],['home','Home page'],['theme','Theme and countdown'],['premiere','Premiere'],['intro','Intro video'],['codes','Redeem codes'],['advent','Advent calendar'],['bucks','MJ Bucks'],['suggest','Suggestions'],['news','News'],['shows','Shows'],['photos','Photos'],['respects','Tributes'],['modacc','Mod access']];
+ if(ROLE==='mod'&&tab!=='suggest'&&!modOk(tab))tab='suggest';const openN=SUG.filter(x=>x.status==='open').length;
+ $('#tabs').innerHTML='<div class="brand">MJJ STAFF</div>'+TABS.filter(([t])=>ROLE==='mod'?(t==='suggest'||modOk(t)):true).map(([t,l])=>`<button type="button" class="${t===tab?'a':''}" data-t="${t}">${l}${t==='suggest'&&openN?` <span class="nb">${openN}</span>`:''}</button>`).join('')+'<div class="sp1"></div><button type="button" data-close="1">View site</button><button type="button" data-out="1">Log out</button>';
  let h='';const e=(tab==='news'?news:tab==='shows'?shows:[]).find(x=>x.id===ed)||{};
+ if(tab==='bucks'){const ad=ROLE==='admin',e=bkItems.find(x=>x.id===BKE)||{kind:'none',per_user:1,active:true},k=e.kind||'none';
+  h=`${swr('bk_on','MJ Bucks')}${ad?`<form id="bkf">${nin('MJ Bucks every new account starts with','bk_start')}${nin('Earn: visit the site each day','bk_daily')}${nin('Earn: send a suggestion','bk_suggest')}${nin('Earn: pay respects (post a tribute)','bk_tribute')}${nin('Earn: watch a show','bk_watch')}${nin('Earn: open an advent door','bk_advent')}${nin('Earn: redeem a code','bk_redeem')}${nin('Most one person can earn per day from all of these (0 = no limit)','bk_cap')}<p class="cur">Set any amount to 0 to switch that way of earning off.</p><button class="btn">Save MJ Bucks settings</button></form>`:''}
+<div class="ph" style="margin-top:26px"><h1 style="font-size:24px">Exclusive items</h1><p>People cash these in with their MJ Bucks.</p></div>
+<form id="bif"><label>${BKE?'Editing item':'New item'}</label>${inp('Title','title',e.title)}${inp('Description (shown on the item card)','description',e.description,'ta')}${inp('Picture (also the download if you choose that below)','bimg','','f')}${e.image?`<img src="${esc(e.image)}" style="max-width:160px;border-radius:10px;display:block;margin-top:8px" alt=""><label><input type="checkbox" name="rm_bimg">Remove the current picture</label>`:''}
+<label>Price in MJ Bucks (you choose it)</label><input type="number" min="0" name="price" value="${e.price??''}" required>
+<label>How many can be cashed in altogether (leave empty for unlimited)</label><input type="number" min="0" name="stock" value="${e.stock??''}">
+<label>How many one person can buy (0 = unlimited)</label><input type="number" min="0" name="per_user" value="${e.per_user??1}">
+${inp('Message the buyer sees','message',e.message,'ta')}${inp('Link to give the buyer (optional)','link',e.link)}
+<label>What the buyer can download</label><label><input type="radio" name="kind" value="none" ${k==='none'?'checked':''}>Nothing</label><label><input type="radio" name="kind" value="image" ${k==='image'?'checked':''}>The picture</label><label><input type="radio" name="kind" value="qr" ${k==='qr'?'checked':''}>A QR code</label><label><input type="radio" name="kind" value="both" ${k==='both'?'checked':''}>Both</label>
+${inp('QR code content (leave empty to use the link)','qr_text',e.qr_text)}
+<label><input type="checkbox" name="active" ${e.id?(e.active?'checked':''):'checked'}>Show this item in the shop</label>
+<button class="btn">${BKE?'Save item':'Add item'}</button>${BKE?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>
+${bkItems.map(x=>`<div class="row"><span><b>${esc(x.title)}</b> - ${x.price} MJ Bucks${x.stock!=null?' - '+x.stock+' available':''}${x.active?'':' (hidden)'}</span><span><button type="button" data-bie="${x.id}">EDIT</button><button type="button" data-bit="${x.id}">${x.active?'HIDE':'SHOW'}</button><button type="button" data-bid="${x.id}">DELETE</button></span></div>`).join('')}
+<div class="ph" style="margin-top:26px"><h1 style="font-size:24px">Recent purchases</h1></div>
+${BKO.map(o=>`<div class="row"><span>${esc(o.advent_accounts?'@'+o.advent_accounts.discord:'Someone')} cashed in <b>${esc(o.title)}</b> for ${o.price} <small style="opacity:.6">${esc(new Date(o.created_at).toLocaleString())}</small></span></div>`).join('')||'<p class="cur">No purchases yet.</p>'}
+${ad?`<div class="ph" style="margin-top:26px"><h1 style="font-size:24px">Accounts and balances</h1></div>${BKA.map(a=>`<div class="row"><span>@${esc(a.discord)} - <b>${a.balance}</b> MJ Bucks</span><button type="button" data-bka="${a.id}">ADJUST</button></div>`).join('')||'<p class="cur">No accounts yet.</p>'}`:''}`}
+ if(tab==='modacc'){const cur=String(S.mod_tabs||'').split(',').map(x=>x.trim());
+  h=`<form id="mdf"><p class="cur" style="margin:0 0 10px">The mod code always opens Suggestions. Tick anything else it may open. A mod can never change settings, themes, the home page, the premiere, the intro, balances or any password.</p>${[['news','News'],['shows','Shows'],['photos','Photos'],['respects','Tributes (remove tributes)'],['codes','Redeem codes'],['advent','Advent rewards (not the calendar settings)'],['bucks','MJ Bucks shop items (not settings or balances)']].map(([k,l])=>`<label><input type="checkbox" name="mt_${k}" ${cur.includes(k)?'checked':''}>${l}</label>`).join('')}<button class="btn">Save mod access</button></form>`}
  if(tab==='suggest'){const nO=SUG.filter(x=>x.status==='open').length,nC=SUG.length-nO,rows=SUG.filter(x=>SF==='all'||x.status===SF);
   h=`<div class="sgf"><button type="button" data-sf="open" class="${SF==='open'?'a':''}">Open (${nO})</button><button type="button" data-sf="closed" class="${SF==='closed'?'a':''}">Closed (${nC})</button><button type="button" data-sf="all" class="${SF==='all'?'a':''}">All (${SUG.length})</button><button type="button" data-sr="1">Refresh</button></div><div class="sgl">${rows.map(x=>`<div class="sg ${x.status}"><div class="sgh"><b>@${esc(x.discord)}</b><span class="bd">${x.status==='open'?'OPEN':'CLOSED'}</span><small>${esc(new Date(x.created_at).toLocaleString())}</small></div><p>${esc(x.body)}</p><span><button type="button" data-sc="${x.id}">${x.status==='open'?'CLOSE':'REOPEN'}</button>${ROLE==='admin'?`<button type="button" data-sd="${x.id}">DELETE</button>`:''}</span></div>`).join('')||'<p class="cur">Nothing here yet.</p>'}</div>`}
- if(tab==='advent'){const e=advDays.find(x=>x.day===ADE)||{},k=e.kind||'image';h=`<form id="adsf"><label><input type="checkbox" name="adv_on" ${S.adv_on==='1'?'checked':''}>Show the advent calendar on the site</label>${inp('Title','adv_title',S.adv_title||'Michael Jackson Advent Calendar')}
+ if(tab==='advent'){const e=advDays.find(x=>x.day===ADE)||{},k=e.kind||'image';h=`${swr('adv_on','Advent calendar')}${ROLE==='admin'?`<form id="adsf">${inp('Title','adv_title',S.adv_title||'Michael Jackson Advent Calendar')}
 <label>First day (door 1 opens on this date)</label><input type="date" name="adv_start" value="${esc(S.adv_start||new Date().getFullYear()+'-12-01')}">
 <label><input type="checkbox" name="adv_lock" ${S.adv_lock!=='0'?'checked':''}>Doors unlock on their date (nobody can open a future door)</label>
 <label>Doors each person can open per day</label><input type="number" min="0" name="adv_perday" value="${esc(S.adv_perday||'1')}">
 <label>Doors each person can open in total (0 = no limit)</label><input type="number" min="0" name="adv_total" value="${esc(S.adv_total||'0')}">
 <label><input type="checkbox" name="adv_need" ${S.adv_need==='1'?'checked':''}>People must make an account (Discord username and password) before opening</label>
-<button class="btn">Save calendar settings</button></form>
+<button class="btn">Save calendar settings</button></form>`:''}
 <div class="ph" style="margin-top:30px"><h1 style="font-size:26px">Rewards</h1><p>Pick a day, then set what is behind its door.</p></div>
 <div class="dgrid">${Array.from({length:25},(_,i)=>{const n=i+1,set=advDays.find(x=>x.day===n&&(x.title||x.message||x.image||x.link||x.qr_text));return `<button type="button" class="dg${ADE===n?' a':''}${set?' set':''}" data-ad="${n}">${n}</button>`}).join('')}</div>
 ${ADE?`<form id="adf"><label>Day ${ADE}</label>${inp('Title','title',e.title)}${inp('Message','message',e.message,'ta')}${inp('Image (people can download it)','adimg','','f')}${e.image?`<img src="${esc(e.image)}" style="max-width:200px;border-radius:10px;display:block;margin-top:8px" alt=""><label><input type="checkbox" name="rm_adimg">Remove the current image</label>`:''}${inp('Link (optional)','link',e.link)}
@@ -1028,10 +1103,10 @@ ${inp('Countdown title','cd_title',S.cd_title)}<label>Date and time</label><inpu
  if(tab==='respects')h='<p style="font-size:14px;opacity:.7">Remove any tribute that should not be on the wall.</p>'+resp.map(x=>`<div class="row"><span>“${esc(x.message)}” — ${esc(x.name||'Anonymous')}</span><button data-d="${x.id}">DELETE</button></div>`).join('');
  $('#dr .body').innerHTML=ph()+h;rdy();pvInit()}
 $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t){if(ROLE==='mod'&&d.t!=='suggest')return;applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;CL=null;ADE=0;ACL=null;PD={photos:[],folder:[]};drawer();try{if(tab==='codes')await loadCodes();if(tab==='advent')await loadAdvDays();if(tab==='suggest')await loadSug()}catch(x){console.warn(x)}drawer()}
+ if(d.t){if(ROLE==='mod'&&d.t!=='suggest'&&!modOk(d.t))return;applyTheme(S.theme||'bad');document.body.dataset.font=S.font_mode==='spears'?'spears':'era';tab=d.t;ed=null;CL=null;ADE=0;ACL=null;PD={photos:[],folder:[]};drawer();try{if(tab==='codes')await loadCodes();if(tab==='advent')await loadAdvDays();if(tab==='suggest')await loadSug();if(tab==='bucks')await loadBk()}catch(x){console.warn(x)}drawer()}
  if(d.clr){PD={photos:[],folder:[]};drawer()}
  if(d.close)$('#dr').classList.remove('on');
- if(d.cx){ed=null;drawer()}
+ if(d.cx){ed=null;BKE=null;drawer()}
  if(d.pe){ed=d.pe;drawer();$('#dr .body').scrollTop=0}
  if(d.gen){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';document.querySelector('#dr [name=code]').value=Array.from({length:8},()=>a[Math.random()*a.length|0]).join('')}
  if(d.cc){try{navigator.clipboard.writeText(d.cc)}catch(_){}st('Copied '+d.cc)}
@@ -1042,6 +1117,11 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
  try{if(d.th){applyTheme(d.th);document.querySelectorAll('#dr .tc').forEach(c=>c.classList.toggle('a',c.dataset.th===d.th));const r=document.querySelector('#dr [name=font]:checked');if(r)document.body.dataset.font=r.value;await ath();await chk(sb.from('site').upsert([{key:'theme',value:d.th}]));S.theme=d.th;st('Theme set to '+TH[d.th].n+' - live now')}
  if(d.plr){await ath();const r=await importPl('',ytKey(),d.plr);await load();drawer();st(`Refreshed: ${r.added} new videos added`)}
  if(d.pld&&confirm('Delete every video in this playlist from the site?')){await ath();const ids=shows.filter(x=>x.playlist_id===d.pld).map(x=>x.id);await del('shows',ids);await load();drawer();st('Playlist removed')}
+ if(d.tgl&&ROLE==='admin'){await ath();const nv=S[d.tgl]==='1'?'':'1';await chk(sb.from('site').upsert([{key:d.tgl,value:nv}]));S[d.tgl]=nv;render();st(nv==='1'?'Switched ON':'Switched OFF')}
+ if(d.bie){BKE=d.bie;drawer();$('#bif')&&$('#bif').scrollIntoView({behavior:'smooth'})}
+ if(d.bit){await ath();const it=bkItems.find(x=>x.id===d.bit);await chk(sb.from('bucks_items').update({active:!it.active}).eq('id',d.bit));await loadBk();drawer()}
+ if(d.bid&&confirm('Delete this item? People who already bought it keep it.')){await ath();await del('bucks_items',[d.bid]);await loadBk();drawer();st('Item deleted')}
+ if(d.bka&&ROLE==='admin'){const a0=BKA.find(x=>x.id===d.bka),vv=prompt('Add or remove MJ Bucks for @'+a0.discord+'. Use a minus to remove, for example -50'),nn=parseInt(vv);if(nn){await ath();await chk(sb.from('bucks_ledger').insert({account_id:d.bka,kind:'staff',amount:nn,note:'Staff adjustment'}));await loadBk();drawer();st('Balance updated')}}
  if(d.sf){SF=d.sf;drawer()}
  if(d.sr){await loadSug();drawer();st('Refreshed')}
  if(d.sc){await ath();const x0=SUG.find(y=>y.id===d.sc),ns=x0&&x0.status==='open'?'closed':'open';await chk(sb.from('suggestions').update({status:ns,closed_at:ns==='closed'?new Date().toISOString():null}).eq('id',d.sc));await loadSug();drawer();st(ns==='closed'?'Suggestion closed':'Suggestion reopened')}
@@ -1078,10 +1158,17 @@ $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
    else if(v.rm_hero){r.push({key:'hero',value:''});const q=pth(S.hero);if(q)sb.storage.from('media').remove([q])}
    else if(v.hero_link&&v.hero_link.trim()&&fixMedia(fixLink(v.hero_link))!==S.hero)r.push({key:'hero',value:fixMedia(fixLink(v.hero_link))});
    r.push({key:'hero_dim',value:String(v.hero_dim||0)},{key:'hero_sound',value:v.hero_sound?'1':'0'},{key:'hero_char',value:v.hero_char?'1':''});await chk(sb.from('site').upsert(r))}
+  else if(tab==='bucks'&&f.id==='bkf'){const ks=['bk_start','bk_daily','bk_suggest','bk_tribute','bk_watch','bk_advent','bk_redeem','bk_cap'];await chk(sb.from('site').upsert(ks.map(k=>({key:k,value:String(Math.max(0,parseInt(v[k])||0))}))))}
+  else if(tab==='bucks'&&f.id==='bif'){const old=bkItems.find(x=>x.id===BKE)||{};let img=old.image||'';const fl=f.bimg.files[0],q=pth(old.image);
+   if(fl){img=await up(fl,'bucks/'+Date.now()+'-'+clean(fl.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_bimg){if(q)sb.storage.from('media').remove([q]);img=''}
+   const o={title:(v.title||'').trim(),description:v.description||'',image:img,price:Math.max(0,parseInt(v.price)||0),stock:(v.stock===''||v.stock==null)?null:Math.max(0,parseInt(v.stock)||0),per_user:Math.max(0,parseInt(v.per_user)||0),kind:v.kind||'none',message:v.message||'',link:fixLink(v.link),qr_text:(v.qr_text||'').trim(),active:!!v.active};
+   if(!o.title)throw new Error('Give the item a title');
+   await chk(BKE?sb.from('bucks_items').update(o).eq('id',BKE):sb.from('bucks_items').insert(o));BKE=null;await loadBk();note='Item saved'}
+  else if(tab==='modacc'){const ks=['news','shows','photos','respects','codes','advent','bucks'];await chk(sb.from('site').upsert([{key:'mod_tabs',value:ks.filter(k=>v['mt_'+k]).join(',')}]))}
   else if(tab==='advent'&&f.id==='adf'){const old=advDays.find(x=>x.day===ADE)||{};let img=old.image||'';const fl=f.adimg.files[0],q=pth(old.image);
    if(fl){img=await up(fl,'advent/'+ADE+'-'+Date.now()+'-'+clean(fl.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_adimg){if(q)sb.storage.from('media').remove([q]);img=''}
    await chk(sb.from('advent_days').upsert({day:ADE,title:v.title||'',message:v.message||'',image:img,link:fixLink(v.link),kind:v.kind||'image',qr_text:(v.qr_text||'').trim()}));await loadAdvDays();note='Day '+ADE+' saved'}
-  else if(tab==='advent'){await chk(sb.from('site').upsert([{key:'adv_on',value:v.adv_on?'1':''},{key:'adv_title',value:(v.adv_title||'').trim()},{key:'adv_start',value:v.adv_start||''},{key:'adv_lock',value:v.adv_lock?'1':'0'},{key:'adv_perday',value:String(Math.max(0,parseInt(v.adv_perday)||0))},{key:'adv_total',value:String(Math.max(0,parseInt(v.adv_total)||0))},{key:'adv_need',value:v.adv_need?'1':''}]))}
+  else if(tab==='advent'){await chk(sb.from('site').upsert([{key:'adv_title',value:(v.adv_title||'').trim()},{key:'adv_start',value:v.adv_start||''},{key:'adv_lock',value:v.adv_lock?'1':'0'},{key:'adv_perday',value:String(Math.max(0,parseInt(v.adv_perday)||0))},{key:'adv_total',value:String(Math.max(0,parseInt(v.adv_total)||0))},{key:'adv_need',value:v.adv_need?'1':''}]))}
   else if(tab==='premiere'){let u=S.pm_url||'';if(v.pm_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}
    if(f.pm_file.files[0]){const q=pth(u);u=await up(f.pm_file.files[0]);if(q)sb.storage.from('media').remove([q])}else if(!v.pm_rm&&v.pm_link&&v.pm_link.trim())u=fixMedia(fixLink(v.pm_link));
    let plen=parseLen(v.pm_len);const pf=f.pm_file.files[0];if(!plen&&pf&&pf.type.startsWith('video'))plen=Math.ceil(await fileDur(pf));if(!plen){const pv=$('#pmpv video');if(pv&&isFinite(pv.duration))plen=Math.ceil(pv.duration)}
