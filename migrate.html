@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MJJ RECORDS: move data from Supabase to Cloudflare</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#111}h1{font-size:26px}label{display:block;margin:12px 0 4px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px}button{margin:14px 8px 0 0;padding:12px 20px;font-size:15px;font-weight:600;border:0;border-radius:10px;background:#c8102e;color:#fff;cursor:pointer}button.g{background:#111}#log{margin-top:20px;background:#111;color:#cfe;padding:14px;border-radius:10px;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;min-height:120px}p.n{background:#fff4d6;padding:12px;border-radius:8px;font-size:14px}</style></head><body>
+<h1>Move the site from Supabase to Cloudflare</h1>
+<p class="n">Step 1 is safe: it only reads from Supabase and saves a backup file to your computer. Step 2 copies the backup into Cloudflare. If Supabase is not answering, Step 1 says so and nothing is changed.</p>
+<label>Supabase address</label><input id="sb" value="https://gxupqqixbcphwcbxsjcr.supabase.co">
+<label>Supabase public (anon) key</label><input id="sk" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4dXBxcWl4YmNwaHdjYnhzamNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDUxODUsImV4cCI6MjExMTU4MTE4NX0.YoVQbUnlU-PQOsnnoWQVl8mv4r3-KnzNHP2C_zhztaU">
+<label>Supabase admin email</label><input id="se" value="admin@mjjrecords.com">
+<label>Supabase admin password (the one you used before)</label><input id="sp" type="password">
+<label>Cloudflare address (your Worker)</label><input id="cf" value="https://mjj-records-api.velocitytalks086.workers.dev">
+<label>Cloudflare admin password</label><input id="cp" type="password">
+<button id="b1">Step 1: Read Supabase and save a backup</button><button id="b2" class="g">Step 2: Copy everything into Cloudflare</button>
+<div style="margin-top:10px"><label>Or use a backup file you saved earlier</label><input id="bf" type="file" accept=".json"></div>
+<div id="log">Ready.</div>
+<script>
+const $=id=>document.getElementById(id),log=t=>{$('log').textContent+='\n'+t;$('log').scrollTop=1e9};
+const TABLES=['site','news','shows','photos','respects','codes','claims','advent_days','advent_accounts','advent_claims','suggestions','bucks_items','bucks_orders','bucks_ledger'];
+let BK=null;
+async function sbToken(){const r=await fetch($('sb').value+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:$('sk').value,'content-type':'application/json'},body:JSON.stringify({email:$('se').value,password:$('sp').value})});const j=await r.json();if(!r.ok)throw new Error('Supabase login failed: '+(j.error_description||j.msg||r.status));return j.access_token}
+async function readAll(){const base=$('sb').value,key=$('sk').value;let tok=key;if($('sp').value){log('Signing in to Supabase...');tok=await sbToken();log('Signed in.')}else log('No Supabase password given: only public tables can be read.');
+ const H={apikey:key,authorization:'Bearer '+tok},out={tables:{},files:[]};
+ for(const t of TABLES){let rows=[],off=0;try{for(;;){const r=await fetch(`${base}/rest/v1/${t}?select=*&limit=1000&offset=${off}`,{headers:H});if(!r.ok){log(`  ${t}: skipped (${r.status})`);rows=null;break}const j=await r.json();rows=rows.concat(j);if(j.length<1000)break;off+=1000}}catch(e){log(`  ${t}: ${e.message}`);rows=null}
+  if(rows){out.tables[t]=rows;log(`  ${t}: ${rows.length} rows`)}}
+ async function walk(prefix){const r=await fetch(`${base}/storage/v1/object/list/media`,{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify({prefix,limit:1000,offset:0})});if(!r.ok){log('  file list skipped ('+r.status+')');return}for(const o of await r.json()){if(o.id)out.files.push(prefix+o.name);else await walk(prefix+o.name+'/')}}
+ await walk('');log(`  files: ${out.files.length}`);return out}
+$('b1').onclick=async()=>{try{log('Reading Supabase...');BK=await readAll();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(BK)],{type:'application/json'}));a.download='mjj-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();log('Backup saved to your computer. Now press Step 2.')}catch(e){log('STOPPED: '+e.message+'\nIf Supabase is not answering, your data is not lost; check the Supabase dashboard.')}};
+$('bf').onchange=async e=>{try{BK=JSON.parse(await e.target.files[0].text());log('Backup file loaded: '+Object.keys(BK.tables).length+' tables, '+BK.files.length+' files.')}catch(x){log('Could not read that file')}};
+const rewrite=(v,from,to)=>typeof v==='string'?v.split(from).join(to):Array.isArray(v)?v.map(x=>rewrite(x,from,to)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,rewrite(x,from,to)])):v;
+$('b2').onclick=async()=>{try{if(!BK)throw new Error('Do Step 1 first (or load a backup file).');const cf=$('cf').value.replace(/\/$/,'');log('Signing in to Cloudflare...');
+ let r=await fetch(cf+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'admin@mjjrecords.com',password:$('cp').value})});const j=await r.json();if(!r.ok)throw new Error('Cloudflare login failed: '+(j.error&&j.error.message));const T=j.token,H={authorization:'Bearer '+T,'content-type':'application/json'};
+ const from=$('sb').value+'/storage/v1/object/public/media/',to=cf+'/m/';
+ for(const t of TABLES){let rows=BK.tables[t];if(!rows||!rows.length)continue;rows=rewrite(rows,from,to);if(t==='advent_accounts')rows=rows.map(x=>({...x,pass_hash:x.pass_hash||'legacy',token_hash:x.token_hash||'x'}));
+  for(let i=0;i<rows.length;i+=40){const r=await fetch(cf+'/api/import',{method:'POST',headers:H,body:JSON.stringify({table:t,rows:rows.slice(i,i+40)})});if(!r.ok){log(`  ${t}: failed (${r.status})`);break}}log(`  ${t}: ${rows.length} rows copied`)}
+ log('Copying files (needs Cloudflare R2 switched on)...');let ok=0,bad=0;
+ for(const p of BK.files){const r=await fetch(cf+'/api/storage/fetch',{method:'POST',headers:H,body:JSON.stringify({url:from+p.split('/').map(encodeURIComponent).join('/'),key:p})});if(r.ok)ok++;else{bad++;if(bad===1)log('  first problem: HTTP '+r.status+' (if 503, switch on R2 and press Step 2 again)')}if((ok+bad)%10===0)log(`  ${ok+bad} of ${BK.files.length}`)}
+ log(`Done. Files copied: ${ok}, not copied: ${bad}. Open your site and check it.`)}catch(e){log('STOPPED: '+e.message)}};
+</script></body></html>

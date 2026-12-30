@@ -1,0 +1,18 @@
+name = "mjj-records-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mjj-records"
+database_id = "abb54513-33b3-4a46-9b63-c25b1baa7b51"
+
+# Switch R2 on in the Cloudflare dashboard first, create a bucket called mjj-media, then keep these lines:
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "mjj-media"
+
+# Secrets (never put these in GitHub). Already set on the live Worker. To set again:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put MOD_CODE
+#   npx wrangler secret put JWT_SECRET
