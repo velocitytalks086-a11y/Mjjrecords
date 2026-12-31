@@ -575,6 +575,62 @@ body[data-mode=dark][data-theme=offthewall] #loader{background:radial-gradient(c
 #dr .pvw{font-size:13px;color:#a0151f;margin-top:6px;line-height:1.5}
 @media(max-width:800px){#dr .hd .gh{display:none}}
 #offb{position:fixed;left:0;right:0;top:0;z-index:330;background:#7d0a1d;color:#fff;padding:10px 16px;text-align:center;font:500 14px Jost,sans-serif}#offb[hidden]{display:none}
+
+/* ===== modern layer ===== */
+:root{--r:16px;--r2:26px;--line:color-mix(in srgb,var(--ink) 11%,transparent);--soft:0 1px 2px #0000000d,0 12px 32px -12px #00000030}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:radial-gradient(70vw 50vh at 100% 0,color-mix(in srgb,var(--red) 9%,transparent),transparent 70%),radial-gradient(60vw 50vh at 0 100%,color-mix(in srgb,var(--red) 6%,transparent),transparent 70%),var(--cream);background-attachment:fixed}
+#cv,#cvt{display:none!important}
+::selection{background:var(--red);color:var(--onred)}
+::view-transition-old(root){animation:vtout .26s ease both}
+::view-transition-new(root){animation:vtin .6s var(--ease) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-14px) scale(.992);filter:blur(5px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(28px) scale(.992);filter:blur(7px)}}
+nav{view-transition-name:nav}
+body.pgout .pg.on{opacity:0;transform:translateY(-12px);filter:blur(4px);transition:opacity .22s,transform .22s,filter .22s}
+body.pgin .pg.on{animation:vtin .5s var(--ease) both}
+@media(min-width:1001px){
+ nav,nav.sc,body:not([data-pg=home]) nav{top:14px;left:0;right:0;margin:0 auto;width:min(1200px,94vw);padding:10px 12px 10px 26px;border-radius:999px;background:color-mix(in srgb,var(--cream) 70%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);box-shadow:var(--soft)}
+ nav ul{gap:4px;font:400 15px Jost,sans-serif;letter-spacing:.12em}
+ nav a.l{padding:9px 14px;border-radius:999px;transition:background .3s,color .3s}
+ nav a.l:after{display:none}
+ nav a.l:hover{background:var(--line)}
+ nav a.act{background:var(--red);color:var(--onred)}
+ .ent{border-radius:999px;padding:9px 20px;font:500 15px Jost,sans-serif;letter-spacing:.12em;margin-left:6px}
+}
+@media(max-width:1000px){nav,nav.sc,body:not([data-pg=home]) nav{background:color-mix(in srgb,var(--cream) 85%,transparent);border-bottom:1px solid var(--line)}}
+.pg{padding-top:20vh}
+.ey{font:500 13px Jost,sans-serif;letter-spacing:.32em;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%}
+.ey:before{content:"";width:28px;height:2px;background:var(--red);border-radius:2px}
+h2{font-weight:500;letter-spacing:-.005em}
+h2:after{width:84px;height:5px;border-radius:5px;margin-top:14px;transition:transform 1s .3s var(--ease)}
+.mq{transform:none;padding:13px 0;font-size:24px;box-shadow:0 10px 30px -14px color-mix(in srgb,var(--red) 70%,transparent)}
+.cards{gap:26px}
+.card{border-radius:var(--r2);border:1px solid var(--line);box-shadow:var(--soft);background:var(--card)}
+.card:hover{box-shadow:0 28px 60px -24px #0000006a;border-color:color-mix(in srgb,var(--red) 30%,var(--line))}
+.card .t{padding:22px 24px 26px}
+.card h3{font:500 27px/1.1 var(--d);letter-spacing:.005em}
+.card p{font-size:15.5px;line-height:1.65}
+.gal{gap:12px}
+.gal figure{border-radius:var(--r);box-shadow:var(--soft)}
+.gal figure:after{display:none}
+.ab .fr{border-radius:var(--r2);box-shadow:var(--soft)}
+.btn,.dl{border-radius:999px;padding:14px 32px;font:500 18px var(--d);letter-spacing:.14em;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--red) 80%,transparent)}
+.btn:active{transform:scale(.97)}
+.rf input,.rf textarea,.lgn input{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 78%,transparent);padding:15px 18px;transition:border-color .25s,box-shadow .25s}
+.rf input:focus,.rf textarea:focus,.lgn input:focus{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 16%,transparent)}
+.ov{background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(22px) saturate(1.3);transition:opacity .45s}
+.ov .bx{transition:transform .7s var(--ease),opacity .5s;opacity:0;transform:translateY(34px) scale(.965)}
+.ov.on .bx{opacity:1;transform:none}
+.ov img,.ov video{border-radius:var(--r)}
+.x{border-radius:999px;padding:9px 18px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line)}
+.rs{filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--red) 14%,transparent))}
+.cnt b{letter-spacing:-.01em}
+footer{border-top:1px solid var(--line);margin:0 5vw;padding:26px 0;opacity:.6}
+#fab{border-radius:999px;box-shadow:0 14px 34px -10px #000a}
+.empty{border:1px dashed var(--line);border-radius:var(--r2);padding:44px;text-align:center;opacity:.65}
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style></head>
 <body class="lock" data-pg="home" data-theme="bad"><script>try{document.body.dataset.theme=localStorage.getItem("th")||"bad";document.body.dataset.font=localStorage.getItem("fm")||"era";document.body.dataset.mode=localStorage.getItem("dm")||"light"}catch(e){}</script>
 
@@ -643,7 +699,7 @@ function createCF(API){
  const url=p=>API+'/m/'+String(p).split('/').map(encodeURIComponent).join('/');
  const store={getPublicUrl:p=>({data:{publicUrl:url(p)}}),
   async upload(key,file,o={}){const ct=file.type||'application/octet-stream',prog=o.onProgress||(()=>{}),PART=20*1048576;
-   try{if(file.size<=90*1048576){const r=await fetch(API+'/api/storage/object?key='+encodeURIComponent(key),{method:'PUT',headers:{authorization:'Bearer '+tok(),'content-type':ct},body:file}),j=await r.json().catch(()=>({}));if(!r.ok)return {data:null,error:{message:(j.error&&j.error.message)||'Upload failed ('+r.status+')'}};prog(1);return {data:{path:key},error:null}}
+   try{if(file.size<=20*1048576){const r=await fetch(API+'/api/storage/object?key='+encodeURIComponent(key),{method:'PUT',headers:{authorization:'Bearer '+tok(),'content-type':ct},body:file}),j=await r.json().catch(()=>({}));if(!r.ok)return {data:null,error:{message:(j.error&&j.error.message)||'Upload failed ('+r.status+')'}};prog(1);return {data:{path:key},error:null}}
     const c=await call('/api/storage/mpu',{json:{action:'create',key,contentType:ct}});if(c.error)return c;const id=c.data.uploadId,parts=[];
     for(let n=1,off=0;off<file.size;n++,off+=PART){let ok=false,last='';for(let a=0;a<4&&!ok;a++){try{const r=await fetch(API+'/api/storage/part?key='+encodeURIComponent(key)+'&uploadId='+encodeURIComponent(id)+'&n='+n,{method:'PUT',headers:{authorization:'Bearer '+tok()},body:file.slice(off,off+PART)}),j=await r.json().catch(()=>({}));if(r.ok){parts.push(j.data);ok=true}else last=(j.error&&j.error.message)||r.status}catch(e){last=e.message;await new Promise(z=>setTimeout(z,1500*(a+1)))}}
      if(!ok){await call('/api/storage/mpu',{json:{action:'abort',key,uploadId:id}});return {data:null,error:{message:'Upload stopped ('+last+')'}}}prog(Math.min(1,(off+PART)/file.size))}
@@ -889,8 +945,9 @@ let navBusy=false;
 const wantPage=()=>{const p=location.hash.replace('#/','')||'home';return PG.includes(p)?p:'home'};
 function go(){const p=wantPage();if(!cur)return show(p);if(navBusy||p===cur)return;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(p);return}
- navBusy=true;$('#cvt').textContent=p==='home'?'MJJ':p==='respects'?'RESPECTS':p==='bucks'?'MJ BUCKS':p.toUpperCase();$('#cv').classList.add('in');$('#cvt').classList.add('in');
- setTimeout(()=>{show(p);$('#cv').classList.remove('in');$('#cvt').classList.remove('in');setTimeout(()=>{navBusy=false;if(wantPage()!==cur)go()},480)},600)}
+ navBusy=true;const fin=()=>setTimeout(()=>{navBusy=false;if(wantPage()!==cur)go()},60);
+ if(document.startViewTransition){const t=document.startViewTransition(()=>{show(p)});t.finished.then(fin,fin)}
+ else{document.body.classList.add('pgout');setTimeout(()=>{show(p);document.body.classList.remove('pgout');document.body.classList.add('pgin');setTimeout(()=>{document.body.classList.remove('pgin');fin()},420)},230)}}
 addEventListener('hashchange',go);$('#more').onclick=e=>{e.stopPropagation();const o=$('#mw').classList.toggle('o');$('#more').setAttribute('aria-expanded',o)};document.addEventListener('click',e=>{if(!e.target.closest('#mw'))$('#mw').classList.remove('o')});
 $('#mb').onclick=()=>{const o=$('#nl').classList.toggle('o');$('#mb').textContent=o?'CLOSE':'MENU';document.body.classList.toggle('lock',o)};
 
@@ -1050,10 +1107,11 @@ async function fixThumbs(){const L=photos.filter(x=>!x.thumb&&!vid(x.url));let n
  for(const x of L){st(`Making thumbnails ${++n} of ${L.length}...`);try{const t=await mkThumb(await (await fetch(x.url)).blob());if(!t)continue;const tp='thumbs/'+(pth(x.url)||x.id).replace(/\.\w+$/,'').replace(/[^\w\/\-]/g,'_')+'.jpg';await chk(sb.from('photos').update({thumb:await up(t,tp)}).eq('id',x.id))}catch(e){bad++;console.error(e)}}
  await load();st(bad?`Done, ${bad} failed`:`Thumbnails ready for ${L.length} photos`)}
 const clean=s=>String(s).normalize('NFKD').replace(/[^\w.\-]+/g,'_');
-const up=async(f,path)=>{const n=path||(Date.now()+'-'+clean(f.name));st('Uploading '+f.name+'...');
+const pick=i=>{if(!i)return null;const fl=i.files&&i.files[0];if(fl)return fl;const l=i.form&&i.form.elements[i.name+'_link'],u=l&&l.value.trim();return u?{link:fixLink(u),name:'link',size:0,type:''}:null};
+const up=async(f,path)=>{if(f&&f.link)return f.link;const n=path||(Date.now()+'-'+clean(f.name));st('Uploading '+f.name+'...');
  const r=await sb.storage.from('media').upload(n,f,{onProgress:p=>st('Uploading '+f.name+'... '+Math.round(p*100)+'%')});if(r.error)throw r.error;
  return sb.storage.from('media').getPublicUrl(n).data.publicUrl};
-const inp=(l,n,v='',t='')=>`<label>${l}</label>`+(t==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:t==='f'?`<input type="file" name="${n}" ${n==='photos'?'multiple accept="image/*,video/*"':n==='media'?'':'accept="image/*,video/*"'}>`:`<input name="${n}" value="${esc(v)}">`);
+const inp=(l,n,v='',t='')=>`<label>${l}</label>`+(t==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:t==='f'?`<input type="file" name="${n}" ${n==='photos'?'multiple accept="image/*,video/*"':n==='media'?'':'accept="image/*,video/*"'}>${n==='photos'||n==='media'?'':`<input name="${n}_link" placeholder="...or paste an image link (https://...)" style="margin-top:6px">`}`:`<input name="${n}" value="${esc(v)}">`);
 const list=(a,f)=>a.map(x=>`<div class="row"><span>${f(x)}</span><span><button data-e="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('');
 const PHT={storage:['Storage and bandwidth','See which files use the most space and bandwidth, and what each one is used for.'],bucks:['MJ Bucks','Starting amount, how people earn, and the exclusive items they can cash in for.'],modacc:['Mod access','Choose which tabs the mod code can open.'],suggest:['Suggestions','Ideas sent in by visitors. Close one when it is dealt with. Closed ones stay here.'],advent:['Advent calendar','Set what is behind each of the 25 doors and how many doors people can open.'],premiere:['Premiere','When the countdown reaches zero, the whole site plays this video at the same time for everyone.'],home:['Home page','Upload a looping video or a background image. The preview box shows how dark or bright it is, with the site title on top.'],codes:['Redeem codes','Create codes people redeem on the Redeem page. Delete a code and it stops working.'],site:['Site content','Words and contact details.'],theme:['Theme and countdown','Switch the whole site to a Michael Jackson era.'],intro:['Intro video','A video that plays before visitors enter the site. Any size works.'],news:['News','Post updates for your visitors.'],shows:['Shows','Upload a show or paste a link. It plays right on the site.'],photos:['Photos and folders','Upload many photos or whole folders. Tick photos to delete in bulk.'],respects:['Tributes','Remove any tribute that should not be on the wall.']};
 const ph=()=>`<div class="ph"><h1>${PHT[tab][0]}</h1><p>${PHT[tab][1]}</p></div>`;
@@ -1161,7 +1219,7 @@ ${inp('Countdown title','cd_title',S.cd_title)}<label>Date and time</label><inpu
 <button class="btn">Save theme and countdown</button> <button type="button" class="btn" data-close="1" style="background:#555">Preview on site</button> <button type="button" class="btn" data-orig="1" style="background:#111">Back to original</button></form>`;
  if(tab==='news')h=`<form>${inp('Title','title',e.title)}${inp('Text','body',e.body,'ta')}${inp('Image / video','image','','f')}${e.image?'<label><input type="checkbox" name="rm_image">Remove the current image</label>':''}<button class="btn">${ed?'Update':'Add'} news</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>`+list(news,x=>esc(x.title));
  if(tab==='shows')h=`<form>${inp('Show title','title',e.title)}${inp('Description','description',e.description,'ta')}${inp('Cover image','cover','','f')}${e.cover?'<label><input type="checkbox" name="rm_cover">Remove the current cover</label>':''}${inp('Show video / big file','media','','f')}${e.media&&pth(e.media)?'<label><input type="checkbox" name="rm_media">Remove the uploaded show file</label>':''}${inp('…or paste a video link (YouTube, Vimeo, Drive or .mp4). It plays on the site.','mediaurl',e.media&&!pth(e.media)?e.media:'')}<button class="btn">${ed?'Update':'Add'} show</button>${ed?' <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button>':''}</form>`+list(shows,x=>esc(x.title)+(x.playlist?' - '+esc(x.playlist):''))+`<form id="plf2"><label>Import a YouTube playlist</label><input name="pl_url" placeholder="Paste a playlist link"><label>YouTube API key (optional, most reliable. Kept only in this browser)</label><input name="pl_key" value="${esc(ytKey())}" placeholder="Optional"><p class="cur">Every video in the playlist is added to the Shows page under the playlist name, and each one plays like a normal show. You can edit or delete any of them afterwards.</p><button class="btn">Import all videos</button></form>`+(()=>{const m=new Map();shows.filter(x=>x.playlist_id).forEach(x=>{const o=m.get(x.playlist_id)||{n:x.playlist,c:0};o.c++;m.set(x.playlist_id,o)});return m.size?`<div class="row" style="margin:10px 0"><span><b>Playlists on the site</b></span></div>`+[...m].map(([id,o])=>`<div class="row"><span>${esc(o.n)} (${o.c} videos)</span><span><button data-plr="${id}">REFRESH</button><button data-pld="${id}">DELETE ALL</button></span></div>`).join(''):''})();
- if(tab==='photos'){const pe=ed?photos.find(x=>x.id===ed):null;h=(pe?`<form id="pef"><label>Editing this ${vid(pe.url)?'video':'photo'}</label>${vid(pe.url)?'':`<img src="${esc(pe.thumb||pe.url)}" style="max-width:240px;border-radius:10px;display:block" alt="">`}${inp('Caption','caption',pe.caption)}${inp('Folder / section name','folder',pe.folder)}${inp('Replace the file (optional)','repl','','f')}<button class="btn">Save changes</button> <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button></form>`:'')+`<form>${inp('Upload photos or videos (many at once)','photos','','f')}<label>Or upload a whole folder (subfolder names are kept)</label><input type="file" name="folder" webkitdirectory multiple><label><input type="checkbox" name="shrink" checked>Save space: shrink very large photos (they stay sharp)</label><div id="rdy"></div><button class="btn">Upload</button></form><div class="row" style="margin-bottom:14px"><span>${photos.length} items</span><span><button data-thumbs="1">MAKE THUMBNAILS</button><button data-all="1">SELECT ALL</button><button data-dsel="1">DELETE SELECTED</button></span></div><div class="pgrid">${photos.map(x=>`<div class="pc"><label class="ck"><input type="checkbox" data-s="${x.id}"></label>${vid(x.url)?'<div class="vv">VIDEO</div>':`<img src="${esc(x.thumb||x.url)}" loading="lazy" alt="">`}<small>${esc(x.folder||'')} ${esc(x.caption)}</small><span><button data-pe="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('')}</div>`}
+ if(tab==='photos'){const pe=ed?photos.find(x=>x.id===ed):null;h=(pe?`<form id="pef"><label>Editing this ${vid(pe.url)?'video':'photo'}</label>${vid(pe.url)?'':`<img src="${esc(pe.thumb||pe.url)}" style="max-width:240px;border-radius:10px;display:block" alt="">`}${inp('Caption','caption',pe.caption)}${inp('Folder / section name','folder',pe.folder)}${inp('Replace the file (optional)','repl','','f')}<button class="btn">Save changes</button> <button type="button" class="btn" data-cx="1" style="background:#555">Cancel</button></form>`:'')+`<form>${inp('Upload photos or videos (many at once)','photos','','f')}<label>Or upload a whole folder (subfolder names are kept)</label><input type="file" name="folder" webkitdirectory multiple><label>Or paste image or video links (one per line)</label><textarea name="plinks" placeholder="https://..."></textarea><label><input type="checkbox" name="shrink" checked>Save space: shrink very large photos (they stay sharp)</label><div id="rdy"></div><button class="btn">Upload</button></form><div class="row" style="margin-bottom:14px"><span>${photos.length} items</span><span><button data-thumbs="1">MAKE THUMBNAILS</button><button data-all="1">SELECT ALL</button><button data-dsel="1">DELETE SELECTED</button></span></div><div class="pgrid">${photos.map(x=>`<div class="pc"><label class="ck"><input type="checkbox" data-s="${x.id}"></label>${vid(x.url)?'<div class="vv">VIDEO</div>':`<img src="${esc(x.thumb||x.url)}" loading="lazy" alt="">`}<small>${esc(x.folder||'')} ${esc(x.caption)}</small><span><button data-pe="${x.id}">EDIT</button><button data-d="${x.id}">DELETE</button></span></div>`).join('')}</div>`}
  if(tab==='respects')h='<p style="font-size:14px;opacity:.7">Remove any tribute that should not be on the wall.</p>'+resp.map(x=>`<div class="row"><span>“${esc(x.message)}” — ${esc(x.name||'Anonymous')}</span><button data-d="${x.id}">DELETE</button></div>`).join('');
  const an=tab!==lastTabShown;lastTabShown=tab;$('#dr .body').classList.toggle('an',an);
  $('#dr .body').innerHTML=ph()+h;rdy();pvInit()}
@@ -1210,10 +1268,10 @@ $('#dr').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.c){const c=prompt('Caption');if(c!==null){await ath();await chk(sb.from('photos').update({caption:c}).eq('id',d.c));await load()}}}catch(x){st(fe(x))}});
 $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));st('Saving…');let note='';
  try{await ath();
-  if(tab==='site'){const r=['tagline','about_title','about','email','contact','extra','discord'].map(k=>({key:k,value:v[k]}));for(const k of['about_img']){if(f[k].files[0]){r.push({key:k,value:await up(f[k].files[0])});const q0=pth(S[k]);if(q0)sb.storage.from('media').remove([q0])}else if(v['rm_'+k]){r.push({key:k,value:''});const q=pth(S[k]);if(q)sb.storage.from('media').remove([q])}}await chk(sb.from('site').upsert(r))}
+  if(tab==='site'){const r=['tagline','about_title','about','email','contact','extra','discord'].map(k=>({key:k,value:v[k]}));for(const k of['about_img']){if(pick(f[k])){r.push({key:k,value:await up(pick(f[k]))});const q0=pth(S[k]);if(q0)sb.storage.from('media').remove([q0])}else if(v['rm_'+k]){r.push({key:k,value:''});const q=pth(S[k]);if(q)sb.storage.from('media').remove([q])}}await chk(sb.from('site').upsert(r))}
   else if(tab==='shows'&&f.id==='plf2'){const r=await importPl(v.pl_url,(v.pl_key||'').trim());note=`Added ${r.added} of ${r.total} videos to "${r.name}"`}
   else if(tab==='codes'){const o={code:(v.code||'').trim(),message:v.message||'',link:fixLink(v.link),max_claims:v.max?Math.max(1,parseInt(v.max)||1):null,active:!!v.active};if(!o.code)throw new Error('Type a code first');
-   {const old=codes.find(x=>x.id===ed)||{};let img=old.image||'';const cf=f.cimg.files[0];const q=pth(old.image);
+   {const old=codes.find(x=>x.id===ed)||{};let img=old.image||'';const cf=pick(f.cimg);const q=pth(old.image);
     if(cf){img=await up(cf,'codes/'+(crypto.randomUUID?crypto.randomUUID():Date.now())+'-'+clean(cf.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_cimg){if(q)sb.storage.from('media').remove([q]);img=''}
     o.image=img}
    await chk(ed?sb.from('codes').update(o).eq('id',ed):sb.from('codes').insert(o));ed=null;note='Code saved'}
@@ -1224,13 +1282,13 @@ $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
    r.push({key:'hero_mobile',value:v.hero_mobile?'1':'0'},{key:'hero_dim',value:String(v.hero_dim||0)},{key:'hero_sound',value:v.hero_sound?'1':'0'},{key:'hero_char',value:v.hero_char?'1':''});await chk(sb.from('site').upsert(r))}
   else if(tab==='storage'&&f.id==='stf'){STV=Math.max(1,parseInt(v.visitors)||300);note='Updated'}
   else if(tab==='bucks'&&f.id==='bkf'){const ks=['bk_start','bk_daily','bk_suggest','bk_tribute','bk_watch','bk_advent','bk_redeem','bk_cap'];await chk(sb.from('site').upsert(ks.map(k=>({key:k,value:String(Math.max(0,parseInt(v[k])||0))}))))}
-  else if(tab==='bucks'&&f.id==='bif'){const old=bkItems.find(x=>x.id===BKE)||{};let img=old.image||'';const fl=f.bimg.files[0],q=pth(old.image);
+  else if(tab==='bucks'&&f.id==='bif'){const old=bkItems.find(x=>x.id===BKE)||{};let img=old.image||'';const fl=pick(f.bimg),q=pth(old.image);
    if(fl){img=await up(fl,'bucks/'+Date.now()+'-'+clean(fl.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_bimg){if(q)sb.storage.from('media').remove([q]);img=''}
    const o={title:(v.title||'').trim(),description:v.description||'',image:img,price:Math.max(0,parseInt(v.price)||0),stock:(v.stock===''||v.stock==null)?null:Math.max(0,parseInt(v.stock)||0),per_user:Math.max(0,parseInt(v.per_user)||0),kind:v.kind||'none',message:v.message||'',link:fixLink(v.link),qr_text:(v.qr_text||'').trim(),active:!!v.active};
    if(!o.title)throw new Error('Give the item a title');
    await chk(BKE?sb.from('bucks_items').update(o).eq('id',BKE):sb.from('bucks_items').insert(o));BKE=null;await loadBk();note='Item saved'}
   else if(tab==='modacc'){const ks=['news','shows','photos','respects','codes','advent','bucks'];await chk(sb.from('site').upsert([{key:'mod_tabs',value:ks.filter(k=>v['mt_'+k]).join(',')}]))}
-  else if(tab==='advent'&&f.id==='adf'){const old=advDays.find(x=>x.day===ADE)||{};let img=old.image||'';const fl=f.adimg.files[0],q=pth(old.image);
+  else if(tab==='advent'&&f.id==='adf'){const old=advDays.find(x=>x.day===ADE)||{};let img=old.image||'';const fl=pick(f.adimg),q=pth(old.image);
    if(fl){img=await up(fl,'advent/'+ADE+'-'+Date.now()+'-'+clean(fl.name));if(q)sb.storage.from('media').remove([q])}else if(v.rm_adimg){if(q)sb.storage.from('media').remove([q]);img=''}
    await chk(sb.from('advent_days').upsert({day:ADE,title:v.title||'',message:v.message||'',image:img,link:fixLink(v.link),kind:v.kind||'image',qr_text:(v.qr_text||'').trim()}));await loadAdvDays();note='Day '+ADE+' saved'}
   else if(tab==='advent'){await chk(sb.from('site').upsert([{key:'adv_title',value:(v.adv_title||'').trim()},{key:'adv_start',value:v.adv_start||''},{key:'adv_lock',value:v.adv_lock?'1':'0'},{key:'adv_perday',value:String(Math.max(0,parseInt(v.adv_perday)||0))},{key:'adv_total',value:String(Math.max(0,parseInt(v.adv_total)||0))},{key:'adv_need',value:v.adv_need?'1':''}]))}
@@ -1240,22 +1298,23 @@ $('#dr').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
    await chk(sb.from('site').upsert([{key:'pm_title',value:(v.pm_title||'').trim()},{key:'pm_on',value:v.pm_on?'1':''},{key:'pm_url',value:u},{key:'pm_len',value:String(plen)}]))}
   else if(tab==='intro'){let u=S.intro_url||'';if(v.i_rm){const q=pth(u);if(q)sb.storage.from('media').remove([q]);u=''}if(f.intro_file.files[0])u=await up(f.intro_file.files[0]);else if(!v.i_rm&&v.intro_link&&v.intro_link.trim())u=fixMedia(fixLink(v.intro_link));await chk(sb.from('site').upsert([{key:'intro_on',value:v.i_on?'1':''},{key:'intro_url',value:u},{key:'intro_once',value:v.i_once?'1':'0'}]))}
   else if(tab==='theme'){const r=[{key:'theme',value:document.body.dataset.theme},{key:'dark_default',value:v.dark_def?'1':''},{key:'font_mode',value:v.font==='spears'?'spears':'era'},{key:'accent',value:v.acc_on?v.accent:''},{key:'fx_on',value:v.fx?'1':'0'},{key:'cd_on',value:v.cd_on?'1':''},{key:'cd_title',value:v.cd_title||''},{key:'cd_date',value:v.cd_date?new Date(v.cd_date).toISOString():''},{key:'cd_done',value:v.cd_done||''}];await chk(sb.from('site').upsert(r))}
-  else if(tab==='photos'&&f.id==='pef'){const old=photos.find(x=>x.id===ed)||{},o={caption:v.caption||'',folder:v.folder||''},nf=f.repl.files[0];
+  else if(tab==='photos'&&f.id==='pef'){const old=photos.find(x=>x.id===ed)||{},o={caption:v.caption||'',folder:v.folder||''},nf=pick(f.repl);
    if(nf){o.url=await up(nf);o.thumb='';const t=await mkThumb(nf);if(t){try{o.thumb=await up(t,'thumbs/'+Date.now()+'-'+clean(nf.name).replace(/\.\w+$/,'')+'.jpg')}catch(_){}}}
    await chk(sb.from('photos').update(o).eq('id',ed));if(nf){const fs=[old.url,old.thumb].map(pth).filter(Boolean);if(fs.length)sb.storage.from('media').remove(fs)}ed=null;note='Updated'}
   else if(tab==='photos'){
    const src=(PD.photos.length||PD.folder.length)?PD:{photos:[...f.photos.files],folder:[...f.folder.files]};
    const all=src.photos.map(x=>({f:x,d:[]})).concat(src.folder.map(x=>({f:x,d:(x.webkitRelativePath||'').split('/').slice(0,-1)})));
    const L=all.filter(x=>!/^(\.|thumbs\.db|desktop\.ini)/i.test(x.f.name)&&(/^(image|video)\//.test(x.f.type)||/\.(png|jpe?g|jfif|gif|webp|avif|heic|heif|bmp|tiff?|svg|mp4|webm|mov|m4v|avi|mkv|mpe?g|3gp|ogv)$/i.test(x.f.name)));
-   if(!L.length)throw new Error(all.length?`None of the ${all.length} files are photos or videos`:'No files chosen yet. Pick photos or a folder, then press Upload');
+   const links=String(v.plinks||'').split(/\n/).map(x=>fixLink(x)).filter(Boolean);let lk=0;for(const u of links){const r=await sb.from('photos').insert({url:u,thumb:'',folder:'',caption:''});if(!r.error)lk++}
+   if(!L.length&&!links.length)throw new Error(all.length?`None of the ${all.length} files are photos or videos`:'No files chosen yet. Pick photos or a folder, then press Upload');
    let bad=0,why='';
    for(let i=0;i<L.length;i++){const x=L[i];st(`Uploading ${i+1} of ${L.length}: ${x.f.name}`);
     try{const sf=v.shrink?await mkImage(x.f):x.f,base=[...x.d.map(clean),Date.now()+'-'+i+'-'+clean(sf.name)].join('/'),fo=x.d[x.d.length-1]||'';const url=await up(sf,base);const t=await mkThumb(sf);let thumb='';if(t)try{thumb=await up(t,'thumbs/'+base.replace(/\.\w+$/,'')+'.jpg')}catch(_){}
     let r=await sb.from('photos').insert({url,thumb,folder:fo,caption:''});if(r.error&&/thumb/.test(r.error.message))r=await sb.from('photos').insert({url,folder:fo,caption:''});if(r.error)throw r.error}catch(err){bad++;why=err.message||String(err);console.error(err)}}
    PD={photos:[],folder:[]};
-   note=(bad?`Uploaded ${L.length-bad}, failed ${bad}: ${why}`:`Uploaded ${L.length}`)+(all.length>L.length?` (${all.length-L.length} skipped: not photos/videos)`:'')}
+   note=(lk?`Added ${lk} links. `:'')+((L.length||!lk)?(bad?`Uploaded ${L.length-bad}, failed ${bad}: ${why}`:`Uploaded ${L.length}`):'')+(all.length>L.length?` (${all.length-L.length} skipped: not photos/videos)`:'')}
   else{const n=tab==='news',old=ed?((n?news:shows).find(x=>x.id===ed)||{}):{},o=n?{title:v.title,body:v.body}:{title:v.title,description:v.description},k=n?'image':'cover',gone=[];
-   if(f[k].files[0]){o[k]=await up(f[k].files[0]);gone.push(old[k])}else if(v['rm_'+k]){o[k]='';gone.push(old[k])}
+   if(pick(f[k])){o[k]=await up(pick(f[k]));gone.push(old[k])}else if(v['rm_'+k]){o[k]='';gone.push(old[k])}
    if(!n){if(f.media.files[0]){o.media=await up(f.media.files[0]);gone.push(old.media)}else if(v.mediaurl&&v.mediaurl.trim()){o.media=fixMedia(fixLink(v.mediaurl));if(o.media!==old.media)gone.push(old.media)}else if(v.rm_media){o.media='';gone.push(old.media)}}
    await chk(ed?sb.from(tab).update(o).eq('id',ed):sb.from(tab).insert(o));ed=null;const fs=gone.map(pth).filter(Boolean);if(fs.length)sb.storage.from('media').remove(fs)}
   await load();drawer();st(note||'Saved')}catch(x){st(fe(x))}});

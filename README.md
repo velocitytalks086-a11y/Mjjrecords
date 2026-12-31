@@ -1,18 +1,20 @@
 # MJJ RECORDS website (Cloudflare edition)
 
 * `index.html` is the whole website. Put it in the root of your GitHub repo (GitHub Pages, Vercel or Cloudflare Pages will serve it).
-* `worker/` is the server: a Cloudflare Worker + D1 database + R2 file storage. It is already live at
+* `worker/` is the server: a Cloudflare Worker + D1 database + KV file storage. It is already live at
   `https://mjj-records-api.velocitytalks086.workers.dev`. That address is the `API` line near the top of the script in `index.html`.
 * `migrate.html` copies your old Supabase data and files into Cloudflare (open it on your computer).
+* Supabase is no longer used by the site. It is only read by `migrate.html`, once, if you want your old content.
 
-## Why this fixes the bandwidth problem
-Cloudflare R2 does not charge for downloads (no egress fees). Files are served from `/m/...` on the Worker with
-one-year caching headers, and video seeking works (range requests). The free plan includes 10 GB of storage.
+## Files without a card
+No R2 and no payment card needed. Uploads go to Workers KV (free plan: 1 GB total, files are stored in 20 MB pieces and
+play with seeking). Every place that takes an upload also takes a pasted link (YouTube, Vimeo, Google Drive, Dropbox, any image address),
+so big videos should be links and only small images need to be uploaded. If you ever add a card, create an R2 bucket and bind it as `MEDIA`;
+the Worker then uses R2 automatically with no code change.
 
-## One-time setup
-1. Cloudflare dashboard > **R2 Object Storage** > switch it on (the free plan needs a card on file) > **Create bucket** called `mjj-media`.
-2. Workers & Pages > `mjj-records-api` > Settings > Bindings > Add > **R2 bucket** > variable name `MEDIA`, bucket `mjj-media`.
-3. Push these files to GitHub. Open the site, press Enter the Universe and log in.
-4. Optional: open `migrate.html` to bring over old Supabase content.
+## Setup
+1. Push these files to GitHub (repo root: `index.html`, `migrate.html`, `worker/`).
+2. Open the site, press Enter the Universe and log in with your admin password.
+3. Optional: open `migrate.html` to bring over old Supabase content.
 
 Logins: the admin password and the mod code are Worker secrets (`ADMIN_PASSWORD`, `MOD_CODE`), never stored in the website file.

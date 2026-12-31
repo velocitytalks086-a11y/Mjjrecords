@@ -136,17 +136,38 @@ async bk_earn(env,a){const acc=await accOf(env,a.p_token),k=String(a.p_kind||'')
  if(k==='redeem'&&!(await one(env,'select 1 x from claims c join codes cd on cd.id=c.code_id where lower(cd.code)=lower(?) and lower(c.discord)=lower(?)',r,acc.discord)))return {ok:false,error:'invalid'};
  const earned=await credit(env,c,acc.id,k,r);return {ok:true,earned,balance:await balOf(env,acc.id)}}};
 
-/* ---------- files (R2) ---------- */
+/* ---------- files: Cloudflare R2 when it is switched on, otherwise Workers KV (free, no card needed) ---------- */
+const PART=20*1048576,pk=(k,i)=>'p:'+k+':'+i,mk=k=>'m:'+k;
 const staffUp=(auth,mods)=>auth.role==='admin'||(auth.role==='mod'&&['news','shows','photos','codes','advent','bucks'].some(k=>mods.includes(k)));
-async function media(req,env,key){if(!env.MEDIA)return new Response('File storage is not switched on yet',{status:503,headers:CORS});
+const kvManifest=(env,key)=>env.FILES.get(mk(key),'json');
+async function kvPurge(env,key){let c;do{const r=await env.FILES.list({prefix:'p:'+key+':',cursor:c});for(const k of r.keys)await env.FILES.delete(k.name);c=r.list_complete?undefined:r.cursor}while(c)}
+async function kvDelete(env,key){await kvPurge(env,key);await env.FILES.delete(mk(key))}
+async function kvPutSmall(env,key,buf,ct){await env.FILES.put(pk(key,0),buf);await env.FILES.put(mk(key),JSON.stringify({ct,size:buf.byteLength,parts:1}),{metadata:{size:buf.byteLength}})}
+async function kvFromStream(env,key,stream,ct){const rd=stream.getReader(),buf=new Uint8Array(PART);let fill=0,i=0,total=0;const flush=async()=>{await env.FILES.put(pk(key,i),buf.slice(0,fill));total+=fill;i++;fill=0};
+ for(;;){const {done,value}=await rd.read();if(done)break;let off=0;while(off<value.length){const take=Math.min(PART-fill,value.length-off);buf.set(value.subarray(off,off+take),fill);fill+=take;off+=take;if(fill===PART)await flush()}}
+ if(fill||!i)await flush();await env.FILES.put(mk(key),JSON.stringify({ct,size:total,parts:i}),{metadata:{size:total}})}
+async function mediaR2(req,env,key){if(!env.MEDIA)return new Response('File storage is not switched on yet',{status:503,headers:CORS});
  const meta=await env.MEDIA.head(key);if(!meta)return new Response('Not found',{status:404,headers:CORS});const size=meta.size,h=new Headers(CORS);meta.writeHttpMetadata(h);h.set('etag',meta.httpEtag);h.set('accept-ranges','bytes');h.set('cache-control','public, max-age=31536000, immutable');
  let st=200,opts={},m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');
  if(m&&(m[1]||m[2])){let s=m[1]===''?Math.max(size-(+m[2]),0):+m[1],e=(m[2]===''||m[1]==='')?size-1:Math.min(+m[2],size-1);if(s>e||s>=size)return new Response('Bad range',{status:416,headers:{...CORS,'content-range':'bytes */'+size}});opts={range:{offset:s,length:e-s+1}};st=206;h.set('content-range',`bytes ${s}-${e}/${size}`);h.set('content-length',String(e-s+1))}else h.set('content-length',String(size));
  if(req.method==='HEAD')return new Response(null,{status:st,headers:h});const o=await env.MEDIA.get(key,opts);return new Response(o.body,{status:st,headers:h})}
 
-export default{async fetch(req,env){try{const url=new URL(req.url),p=url.pathname;if(req.method==='OPTIONS')return new Response(null,{status:204,headers:CORS});
- if(p.startsWith('/m/'))return media(req,env,decodeURIComponent(p.slice(3)));
- if(p==='/'||p==='/api/health')return json({ok:true,name:'MJJ RECORDS API',files:!!env.MEDIA});
+async function media(req,env,ctx,key){if(env.MEDIA)return mediaR2(req,env,key);if(!env.FILES)return new Response('File storage is not switched on yet',{status:503,headers:CORS});
+ const m=await kvManifest(env,key);if(!m)return new Response('Not found',{status:404,headers:CORS});
+ const h=new Headers(CORS);h.set('content-type',m.ct||'application/octet-stream');h.set('cache-control','public, max-age=31536000, immutable');h.set('accept-ranges','bytes');
+ const size=m.size,rng=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');
+ if(rng&&(rng[1]||rng[2])){const s0=rng[1]===''?Math.max(size-(+rng[2]),0):+rng[1];if(s0>=size)return new Response('Bad range',{status:416,headers:{...CORS,'content-range':'bytes */'+size}});
+  const i=Math.floor(s0/PART),buf=new Uint8Array(await env.FILES.get(pk(key,i),'arrayBuffer')),off=s0-i*PART;let e=(rng[2]===''||rng[1]==='')?size-1:Math.min(+rng[2],size-1);e=Math.min(e,i*PART+buf.length-1);
+  h.set('content-range',`bytes ${s0}-${e}/${size}`);h.set('content-length',String(e-s0+1));return new Response(req.method==='HEAD'?null:buf.slice(off,off+(e-s0+1)),{status:206,headers:h})}
+ h.set('content-length',String(size));if(req.method==='HEAD')return new Response(null,{headers:h});
+ const cache=typeof caches!=='undefined'?caches.default:null,u=new URL(req.url),ck=new Request(u.origin+u.pathname),small=size<=5242880;
+ if(cache&&small){const hit=await cache.match(ck);if(hit)return hit}
+ if(m.parts===1){const r=new Response(await env.FILES.get(pk(key,0),'arrayBuffer'),{headers:h});if(cache&&small)ctx.waitUntil(cache.put(ck,r.clone()));return r}
+ const {readable,writable}=new TransformStream();ctx.waitUntil((async()=>{try{for(let i=0;i<m.parts;i++){const st=await env.FILES.get(pk(key,i),'stream');await st.pipeTo(writable,{preventClose:true})}await writable.getWriter().close()}catch(e){try{await writable.abort(e)}catch(_){}}})());return new Response(readable,{headers:h})}
+
+export default{async fetch(req,env,ctx){try{const url=new URL(req.url),p=url.pathname;if(req.method==='OPTIONS')return new Response(null,{status:204,headers:CORS});
+ if(p.startsWith('/m/'))return media(req,env,ctx,decodeURIComponent(p.slice(3)));
+ if(p==='/'||p==='/api/health')return json({ok:true,name:'MJJ RECORDS API',files:!!(env.MEDIA||env.FILES)});
  let auth={role:'',mods:[]};const ah=req.headers.get('authorization')||'';if(ah.startsWith('Bearer ')){const j=await verifyJwt(env,ah.slice(7));if(j&&(j.role==='admin'||j.role==='mod')){auth.role=j.role;if(j.role==='mod'){const mt=await one(env,"select value from site where key='mod_tabs'");auth.mods=String(mt?mt.value:'').split(',').map(x=>x.trim())}}}
  if(p==='/api/auth/login'&&req.method==='POST'){const b=await req.json(),ip=req.headers.get('cf-connecting-ip')||'x';if((await one(env,'select count(*) n from login_log where ip=? and ts>?',ip,ago(600))).n>=16)return err('Too many tries. Wait a few minutes.',429);
   let role='';if(b.email===ADMIN_EMAIL&&await same(b.password,env.ADMIN_PASSWORD))role='admin';else if(b.email===MOD_EMAIL&&await same(b.password,env.MOD_CODE))role='mod';
@@ -154,15 +175,27 @@ export default{async fetch(req,env){try{const url=new URL(req.url),p=url.pathnam
   return json({token:await signJwt(env,{role,email:b.email,exp:Math.floor(Date.now()/1000)+30*86400}),user:{email:b.email}})}
  if(p==='/api/q'&&req.method==='POST')return table(env,await req.json(),auth);
  if(p.startsWith('/api/rpc/')&&req.method==='POST'){const f=RPC[p.slice(9)];if(!f)return err('Unknown function',404);return json({data:await f(env,await req.json())})}
- if(p.startsWith('/api/storage/')||p==='/api/import'){if(!staffUp(auth,auth.mods))return err('Staff only',403);if(p!=='/api/import'&&!env.MEDIA)return err('File storage is not switched on yet',503);
-  if(p==='/api/storage/object'&&req.method==='PUT'){const key=url.searchParams.get('key');if(!key)return err('key');await env.MEDIA.put(key,req.body,{httpMetadata:{contentType:req.headers.get('content-type')||'application/octet-stream',cacheControl:'public, max-age=31536000'}});return json({data:{key}})}
-  if(p==='/api/storage/mpu'&&req.method==='POST'){const b=await req.json();if(b.action==='create'){const u=await env.MEDIA.createMultipartUpload(b.key,{httpMetadata:{contentType:b.contentType||'application/octet-stream',cacheControl:'public, max-age=31536000'}});return json({data:{uploadId:u.uploadId}})}
-   const u=env.MEDIA.resumeMultipartUpload(b.key,b.uploadId);if(b.action==='complete'){await u.complete(b.parts);return json({data:{key:b.key}})}await u.abort();return json({data:true})}
-  if(p==='/api/storage/part'&&req.method==='PUT'){const u=env.MEDIA.resumeMultipartUpload(url.searchParams.get('key'),url.searchParams.get('uploadId')),part=await u.uploadPart(+url.searchParams.get('n'),req.body);return json({data:{partNumber:part.partNumber,etag:part.etag}})}
-  if(p==='/api/storage/remove'&&req.method==='POST'){const b=await req.json();const ks=(b.paths||[]).filter(x=>typeof x==='string'&&x);if(ks.length)await env.MEDIA.delete(ks);return json({data:true})}
-  if(p==='/api/storage/list'){const pre=url.searchParams.get('prefix')||'',l=await env.MEDIA.list({prefix:pre,delimiter:'/',limit:1000});return json({data:[...l.delimitedPrefixes.map(x=>({name:x.slice(pre.length).replace(/\/$/,''),id:null})),...l.objects.map(o=>({name:o.key.slice(pre.length),id:o.key,metadata:{size:o.size}}))]})}
+ if(p.startsWith('/api/storage/')||p==='/api/import'){if(!staffUp(auth,auth.mods))return err('Staff only',403);const FS=env.MEDIA?1:env.FILES?2:0;if(p!=='/api/import'&&!FS)return err('File storage is not switched on yet',503);
+  if(p==='/api/storage/object'&&req.method==='PUT'){const key=url.searchParams.get('key');if(!key)return err('key');const ct=req.headers.get('content-type')||'application/octet-stream';
+   if(FS===1)await env.MEDIA.put(key,req.body,{httpMetadata:{contentType:ct,cacheControl:'public, max-age=31536000'}});else{const buf=await req.arrayBuffer();if(buf.byteLength>PART)return err('Files over 20 MB must be sent in pieces');await kvDelete(env,key);await kvPutSmall(env,key,buf,ct)}return json({data:{key}})}
+  if(p==='/api/storage/mpu'&&req.method==='POST'){const b=await req.json();
+   if(FS===1){if(b.action==='create'){const u=await env.MEDIA.createMultipartUpload(b.key,{httpMetadata:{contentType:b.contentType||'application/octet-stream',cacheControl:'public, max-age=31536000'}});return json({data:{uploadId:u.uploadId}})}
+    const u=env.MEDIA.resumeMultipartUpload(b.key,b.uploadId);if(b.action==='complete'){await u.complete(b.parts);return json({data:{key:b.key}})}await u.abort();return json({data:true})}
+   if(b.action==='create'){await kvDelete(env,b.key);const id=uid();await env.FILES.put('t:'+id,b.contentType||'application/octet-stream',{expirationTtl:86400});return json({data:{uploadId:id}})}
+   if(b.action==='complete'){const ps=(b.parts||[]).sort((x,y)=>x.partNumber-y.partNumber),size=ps.reduce((a,x)=>a+(+x.etag||0),0),ct=(await env.FILES.get('t:'+b.uploadId))||'application/octet-stream';await env.FILES.put(mk(b.key),JSON.stringify({ct,size,parts:ps.length}),{metadata:{size}});await env.FILES.delete('t:'+b.uploadId);return json({data:{key:b.key}})}
+   await kvPurge(env,b.key);return json({data:true})}
+  if(p==='/api/storage/part'&&req.method==='PUT'){const key=url.searchParams.get('key'),n=+url.searchParams.get('n');
+   if(FS===1){const u=env.MEDIA.resumeMultipartUpload(key,url.searchParams.get('uploadId')),part=await u.uploadPart(n,req.body);return json({data:{partNumber:part.partNumber,etag:part.etag}})}
+   const buf=await req.arrayBuffer();if(buf.byteLength>PART)return err('Piece too large');await env.FILES.put(pk(key,n-1),buf);return json({data:{partNumber:n,etag:String(buf.byteLength)}})}
+  if(p==='/api/storage/remove'&&req.method==='POST'){const b=await req.json();const ks=(b.paths||[]).filter(x=>typeof x==='string'&&x);if(FS===1){if(ks.length)await env.MEDIA.delete(ks)}else for(const k of ks)await kvDelete(env,k);return json({data:true})}
+  if(p==='/api/storage/list'){const pre=url.searchParams.get('prefix')||'';
+   if(FS===1){const l=await env.MEDIA.list({prefix:pre,delimiter:'/',limit:1000});return json({data:[...l.delimitedPrefixes.map(x=>({name:x.slice(pre.length).replace(/\/$/,''),id:null})),...l.objects.map(o=>({name:o.key.slice(pre.length),id:o.key,metadata:{size:o.size}}))]})}
+   const names=[];let c;do{const r=await env.FILES.list({prefix:mk(pre),cursor:c});for(const k of r.keys)names.push({key:k.name.slice(2),size:(k.metadata&&k.metadata.size)||0});c=r.list_complete?undefined:r.cursor}while(c);
+   const dirs=new Set(),objs=[];for(const o of names){const rest=o.key.slice(pre.length),i=rest.indexOf('/');if(i>=0)dirs.add(rest.slice(0,i));else objs.push({name:rest,id:o.key,metadata:{size:o.size}})}
+   return json({data:[...[...dirs].map(d=>({name:d,id:null})),...objs]})}
   if(auth.role!=='admin')return err('Admin only',403);
-  if(p==='/api/storage/fetch'&&req.method==='POST'){const b=await req.json();const r=await fetch(b.url);if(!r.ok)return err('Could not download: '+r.status);await env.MEDIA.put(b.key,r.body,{httpMetadata:{contentType:r.headers.get('content-type')||'application/octet-stream',cacheControl:'public, max-age=31536000'}});return json({data:{key:b.key}})}
+  if(p==='/api/storage/fetch'&&req.method==='POST'){const b=await req.json();const r=await fetch(b.url);if(!r.ok)return err('Could not download: '+r.status);const ct=r.headers.get('content-type')||'application/octet-stream';
+   if(FS===1)await env.MEDIA.put(b.key,r.body,{httpMetadata:{contentType:ct,cacheControl:'public, max-age=31536000'}});else{await kvDelete(env,b.key);await kvFromStream(env,b.key,r.body,ct)}return json({data:{key:b.key}})}
   if(p==='/api/import'&&req.method==='POST'){const b=await req.json(),extra={advent_accounts:['pass_hash','token_hash']},cols=[...(TB[b.table]||[]),...(extra[b.table]||[])];if(!TB[b.table]||b.table==='bucks_balances')return err('Unknown table');let n=0;
    for(const r of b.rows||[]){const ks=cols.filter(c=>r[c]!==undefined);if(!ks.length)continue;await run(env,`INSERT OR REPLACE INTO ${b.table}(${ks.join(',')}) VALUES(${ks.map(()=>'?').join(',')})`,...ks.map(k=>toDb(r[k])));n++}return json({data:{imported:n}})}}
- return err('Not found',404)}catch(e){return err(String(e&&e.message||e),500)}}};
+  return err('Not found',404)}catch(e){return err(String(e&&e.message||e),500)}}};
